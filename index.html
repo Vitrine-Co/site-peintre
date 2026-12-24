@@ -1,695 +1,202 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Camille Dubois - Artisane Peintre & Décoratrice</title>
-    <meta name="description" content="Artisane peintre et décoratrice dans le Tarn : peinture intérieure, finitions décoratives et conseils couleurs. Devis gratuit.">
-    
-    <!-- Intégration de Tailwind CSS -->
-    <link rel="stylesheet" href="https://vitrine-co.github.io/site-peintre/tailwind.css">
-    
-    <!-- Intégration de FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Polices -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-
-    <!-- ========================================== -->
-    <!-- ========== DEBUT DU FICHIER CSS ========== -->
-    <!-- ========================================== -->
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #0f172a;
-            background-color: #f8fafc;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, .font-serif {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Navigation SPA */
-        .page-section {
-            display: none;
-            opacity: 0;
-            transition: opacity 0.4s ease-in-out;
-        }
-        .page-section.active {
-            display: block;
-            opacity: 1;
-        }
-
-        /* Animation allégée pour éviter les ralentissements */
-        @keyframes subtleFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-blob-1 { animation: subtleFloat 10s ease-in-out infinite; will-change: transform; }
-
-        /* ==================================================== */
-        /* SÉQUENCE CINÉMATIQUE : PINCEAU, PEINTURE, TEXTE */
-        /* ==================================================== */
-
-        .paint-stroke {
-            stroke-dasharray: 100;
-            stroke-dashoffset: 100;
-            opacity: 0;
-            filter: drop-shadow(0px 4px 4px rgba(2, 132, 199, 0.2));
-        }
-        .animate-brush .paint-stroke {
-            animation: drawPaint 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.6s; 
-        }
-        @keyframes drawPaint {
-            0% { stroke-dashoffset: 100; opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 1; }
-        }
-
-        .brush-follower {
-            offset-path: path('M 50,140 Q 400,30 750,140');
-            offset-distance: 0%;
-            offset-rotate: 0deg;
-        }
-        .animate-brush .brush-follower {
-            animation: followPath 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.6s;
-        }
-        @keyframes followPath {
-            0% { offset-distance: 0%; }
-            100% { offset-distance: 100%; }
-        }
-
-        .brush-visual {
-            opacity: 0;
-            transform: translateY(-80px) scale(0.7) rotate(-15deg);
-        }
-        .animate-brush .brush-visual {
-            animation: 
-                dropIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.3s,
-                liftOff 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards 2.6s;
-        }
-        @keyframes dropIn {
-            to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-        }
-        @keyframes liftOff {
-            from { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-            to { opacity: 0; transform: translateY(-80px) scale(0.7) rotate(15deg); }
-        }
-
-        .text-wipe {
-            clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-        }
-        .animate-brush .text-wipe {
-            animation: wipeText 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 2.8s;
-        }
-        @keyframes wipeText {
-            0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
-            100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-        }
-
-        .fade-up { opacity: 0; transform: translateY(15px); }
-        .animate-brush .fade-up { animation: fadeUpAnim 0.6s ease-out forwards; }
-        @keyframes fadeUpAnim { to { opacity: 1; transform: translateY(0); } }
-        
-        .delay-subtitle { animation-delay: 3.8s; }
-        .delay-buttons { animation-delay: 4.1s; }
-
-        /* ==================================================== */
-
-        .service-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px -5px rgba(2, 132, 199, 0.2); }
-        .gallery-item-overlay { background: linear-gradient(to top, rgba(2, 132, 199, 0.9), rgba(3, 105, 161, 0.5)); opacity: 0; transition: opacity 0.3s ease; }
-        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
-        .gallery-item img { transition: transform 0.5s ease; }
-        .gallery-item:hover img { transform: scale(1.05); }
-        .nav-link { position: relative; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #0284c7; transition: width 0.3s ease; }
-        .nav-link.active-link::after { width: 100%; }
-        .nav-link.active-link { color: #0284c7; }
-    </style>
-    <!-- ========================================== -->
-    <!-- =========== FIN DU FICHIER CSS =========== -->
-    <!-- ========================================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peintre en bâtiment à Castres (Tarn) | Camille Dubois</title>
+<meta name="description" content="Camille Dubois, peintre en bâtiment à Castres. Essayez votre couleur sur un vrai mur, estimez le prix de votre pièce et demandez un devis gratuit.">
+<link rel="canonical" href="https://vitrine-co.github.io/site-peintre/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Camille Dubois, peintre en bâtiment à Castres">
+<meta property="og:description" content="Touchez une teinte, le mur se repeint. Puis estimez le prix de votre pièce.">
+<meta property="og:url" content="https://vitrine-co.github.io/site-peintre/">
+<meta property="og:image" content="https://vitrine-co.github.io/site-peintre/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HousePainter","name":"Camille Dubois, peintre en bâtiment","description":"Entreprise fictive, site de démonstration Vitrine & Co.","url":"https://vitrine-co.github.io/site-peintre/","image":"https://vitrine-co.github.io/site-peintre/partage.jpg","telephone":"+33639981427","address":{"@type":"PostalAddress","addressLocality":"Castres","postalCode":"81100","addressRegion":"Tarn","addressCountry":"FR"},"areaServed":["Castres","Mazamet","Labruguière","Saïx","Soual","Lautrec","Vielmur-sur-Agout","Roquecourbe","Puylaurens","Réalmont"],"openingHours":"Mo-Fr 08:00-18:00"}
+</script>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-amber-900/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 via-painter to-amber-400 flex items-center justify-center text-white mr-3 shadow-md shadow-amber-900/20">
-                        <i class="fa-solid fa-paint-roller text-lg"></i>
-                    </div>
-                    <span class="font-serif font-bold text-2xl tracking-tight text-slate-900">Atelier<span class="text-painter">Camille</span></span>
-                </div>
-                <nav class="hidden md:flex space-x-8">
-                    <button onclick="navigateTo('home')" id="nav-home" class="nav-link active-link text-slate-700 hover:text-painter font-medium transition-colors">Accueil</button>
-                    <button onclick="navigateTo('about')" id="nav-about" class="nav-link text-slate-700 hover:text-painter font-medium transition-colors">À propos</button>
-                    <button onclick="navigateTo('services')" id="nav-services" class="nav-link text-slate-700 hover:text-painter font-medium transition-colors">Services</button>
-                    <button onclick="navigateTo('gallery')" id="nav-gallery" class="nav-link text-slate-700 hover:text-painter font-medium transition-colors">Réalisations</button>
-                    <button onclick="navigateTo('contact')" id="nav-contact" class="nav-link text-slate-700 hover:text-painter font-medium transition-colors">Contact</button>
-                </nav>
-                <div class="hidden md:flex items-center">
-                    <button onclick="navigateTo('contact')" class="bg-gradient-to-r from-amber-600 to-painter text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md shadow-amber-900/20 hover:shadow-lg transform hover:-translate-y-0.5">Devis Gratuit</button>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-700 hover:text-painter focus:outline-none"><i class="fa-solid fa-bars text-2xl"></i></button>
-                </div>
-            </div>
+<header class="tete">
+  <a class="marque" href="#contenu"><strong>Camille Dubois</strong><span>Peintre à Castres</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#prix">Prix</a>
+    <a href="#chantier">Le chantier</a>
+    <a href="#travaux">Travaux</a>
+    <a href="#communes">Communes</a>
+  </nav>
+  <a class="tel" href="tel:+33639981427">06 39 98 14 27</a>
+</header>
+
+<main id="contenu">
+
+  <!-- Premier écran : le mur se repeint avec la teinte touchée -->
+  <section class="essai" aria-labelledby="titre">
+    <div class="essai-texte">
+      <h1 id="titre">Peintre à Castres. Essayez la couleur avant que j’ouvre le pot.</h1>
+      <p class="chapo">Touchez une teinte : le mur se repeint. Je viens ensuite la poser en vrai, chez vous, sur trois carrés d’essai.</p>
+      <fieldset class="nuancier">
+        <legend>Choisissez une teinte pour le mur</legend>
+        <div class="pots" id="pots"></div>
+      </fieldset>
+      <p class="avis-peintre" id="conseil" aria-live="polite"></p>
+      <div class="actions">
+        <a class="bouton" href="#prix">Estimer ma pièce</a>
+        <a class="lien" href="#devis">Demander un devis</a>
+      </div>
+    </div>
+    <div class="piece">
+      <img src="img/piece-1600.webp" srcset="img/piece-900.webp 900w, img/piece-1600.webp 1600w" sizes="(min-width: 960px) 62vw, 100vw" width="1600" height="1335" alt="Une pièce avec un canapé noir, une commode blanche et une plante, dont le mur prend la teinte choisie" fetchpriority="high">
+      <div class="mur" aria-hidden="true"><div class="couche" id="dessous"></div><div class="couche" id="dessus"></div></div>
+      <p class="nom-teinte" id="nom-teinte" aria-hidden="true">Bleu pastel</p>
+    </div>
+  </section>
+
+  <!-- Estimation -->
+  <section class="prix" id="prix" aria-labelledby="t-prix">
+    <div class="prix-calcul">
+      <h2 id="t-prix">Combien pour votre pièce ?</h2>
+      <p>Une fourchette honnête en trois réponses. Le prix ferme vient après ma visite, qui est gratuite.</p>
+      <form id="calcul">
+        <div class="champ">
+          <label for="surface">Surface au sol : <output id="surface-lue" for="surface">12 m²</output></label>
+          <input type="range" id="surface" min="6" max="50" value="12" step="1">
+          <p class="aide" id="surface-aide">La taille d’une chambre.</p>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-amber-50/95 border-t border-amber-900/10 absolute w-full shadow-lg z-50">
-            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 flex flex-col">
-                <button onclick="navigateTo('home')" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-amber-100 text-left w-full rounded-md">Accueil</button>
-                <button onclick="navigateTo('about')" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-amber-100 text-left w-full rounded-md">À propos</button>
-                <button onclick="navigateTo('services')" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-amber-100 text-left w-full rounded-md">Services</button>
-                <button onclick="navigateTo('gallery')" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-amber-100 text-left w-full rounded-md">Réalisations</button>
-                <button onclick="navigateTo('contact')" class="block px-3 py-2 text-base font-medium text-white bg-painter text-left w-full rounded-md mt-4">Demander un devis</button>
-            </div>
-        </div>
-    </header>
+        <fieldset class="champ">
+          <legend>Dans quel état sont les murs ?</legend>
+          <label class="choix"><input type="radio" name="etat" value="bon" checked><span>Sains, juste défraîchis</span></label>
+          <label class="choix"><input type="radio" name="etat" value="reprise"><span>Trous ou fissures à reprendre</span></label>
+          <label class="choix"><input type="radio" name="etat" value="papier"><span>Papier peint à décoller</span></label>
+        </fieldset>
+        <label class="choix seul"><input type="checkbox" id="plafond"><span>Peindre aussi le plafond</span></label>
+      </form>
+    </div>
+    <div class="ticket" aria-live="polite">
+      <p class="ticket-piece" id="t-piece"></p>
+      <p class="ticket-prix" id="t-montant"></p>
+      <ul id="t-detail"></ul>
+      <a class="bouton inverse" href="#devis" id="vers-devis">Demander le prix ferme</a>
+      <noscript><p>Comptez 24 à 29 € par m² de mur sain, fournitures comprises.</p></noscript>
+    </div>
+    <table class="tarifs">
+      <caption>Mes prix au m², fournitures et protection comprises</caption>
+      <tbody>
+        <tr><th scope="row">Mur sain, sous-couche et deux couches</th><td>24 à 29 €</td></tr>
+        <tr><th scope="row">Mur à reprendre : rebouchage, enduit, ponçage</th><td>32 à 39 €</td></tr>
+        <tr><th scope="row">Mur avec papier peint à décoller</th><td>37 à 45 €</td></tr>
+        <tr><th scope="row">Plafond</th><td>26 à 31 €</td></tr>
+        <tr><th scope="row">Porte et son cadre, les deux faces</th><td>140 € pièce</td></tr>
+        <tr><th scope="row">Volet battant, décapé et repeint</th><td>95 € pièce</td></tr>
+      </tbody>
+    </table>
+    <p class="note-prix">Prix TTC avec la TVA à 10 %, pour un logement de plus de deux ans. Déplacement offert dans les communes listées plus bas.</p>
+  </section>
 
-    <main class="flex-grow">
-        
-        <!-- ==================== PAGE ACCUEIL ==================== -->
-        <section id="home" class="page-section active bg-gradient-to-br from-amber-50/90 via-sky-100/70 to-stone-200/80 relative overflow-hidden">
-            
-            <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                <div class="absolute -top-10 -left-10 w-80 h-80 bg-amber-200/40 rounded-full blur-2xl animate-blob-1"></div>
-                <div class="absolute top-1/3 -right-10 w-80 h-80 bg-sky-300/40 rounded-full blur-2xl"></div>
-            </div>
+  <!-- Le chantier, couche par couche -->
+  <section class="chantier" id="chantier" aria-labelledby="t-chantier">
+    <div class="intro">
+      <h2 id="t-chantier">Une chambre de 12 m², du lundi au jeudi</h2>
+      <p>La couleur n’arrive que le mercredi. Tout ce qui la fait tenir se passe avant.</p>
+    </div>
+    <ol class="couches">
+      <li class="c-enduit"><h3>Lundi</h3><p>Je couvre le sol et les meubles, je démonte les prises, je rebouche les trous et les fissures.</p></li>
+      <li class="c-appret"><h3>Mardi</h3><p>Je ponce, j’aspire, je passe la sous-couche. Le mur est blanc, mat, régulier.</p></li>
+      <li class="c-une"><h3>Mercredi</h3><p>Première couche. Elle est toujours un peu inégale, c’est normal : ne jugez pas la teinte ce soir.</p></li>
+      <li class="c-deux"><h3>Jeudi</h3><p>Seconde couche, puis je retire l’adhésif des plinthes tant qu’elle est fraîche. Je remonte les prises et je passe l’aspirateur.</p></li>
+    </ol>
+    <p class="apres">Vous dormez dans la chambre dès le vendredi. Pour accrocher les cadres, attendez deux semaines.</p>
+  </section>
 
-            <div class="relative w-full min-h-[85vh] flex items-center justify-center py-16 px-4">
-                
-                <div class="relative z-10 w-full max-w-5xl mx-auto px-6 py-12 md:py-16 rounded-3xl bg-white/80 backdrop-blur-md border border-white/90 shadow-[0_20px_40px_rgba(15,23,42,0.06)] flex flex-col items-center" id="hero-content">
-                    
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 to-sky-500/15 border border-amber-500/30 text-slate-900 text-sm font-semibold mb-6 fade-up shadow-sm">
-                        <i class="fa-solid fa-palette text-amber-700"></i> <span>Palette d'Artisane, Matières & Finitions d'Excellence</span>
-                    </div>
+  <!-- Travaux -->
+  <section class="travaux" id="travaux" aria-labelledby="t-travaux">
+    <h2 id="t-travaux">Ce que je peins</h2>
+    <article class="t-a">
+      <img src="img/chambre-ocre.webp" width="900" height="1161" loading="lazy" alt="Chambre avec un mur ocre brun derrière la tête de lit et des murs blancs autour">
+      <div>
+        <h3>Murs et plafonds</h3>
+        <p>Une chambre, une cage d’escalier ou tout un étage. Sur un mur foncé comme celui-ci, je trace la ligne du plafond au pinceau, à main levée. En haut d’un mur, l’adhésif laisse des bavures dès que l’enduit a du grain.</p>
+      </div>
+    </article>
+    <article class="t-b">
+      <img src="img/sous-pente.webp" width="1100" height="734" loading="lazy" alt="Chambre sous les toits, murs taupe et charpente peinte en blanc">
+      <div>
+        <h3>Charpentes, portes et boiseries</h3>
+        <p>Une charpente sombre peinte en blanc change une pièce sous les toits. Je bloque d’abord les tanins du bois, sinon ils ressortent en taches jaunes au bout de quelques mois.</p>
+      </div>
+    </article>
+    <article class="t-c">
+      <img src="img/facade.webp" loading="lazy" alt="Façade rouge aux volets vert foncé, un homme sur une échelle devant une fenêtre">
+      <div>
+        <h3>Façades et volets</h3>
+        <p>D’avril à octobre, quand le mur est sec. Près de la cathédrale ou d’un monument classé, la couleur demande l’accord de la mairie : je prépare le dossier avec vous.</p>
+      </div>
+    </article>
+    <p class="legende">Photos d’illustration : ces chantiers ne sont pas les miens.</p>
+  </section>
 
-                    <div class="text-center w-full">
-                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-950 tracking-tight leading-tight">
-                            L'art de colorer
-                        </h1>
-                        
-                        <div class="relative w-full max-w-[800px] mx-auto h-[160px] sm:h-[200px] md:h-[240px] flex items-center justify-center my-2">
-                            
-                            <svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet">
-                                <defs>
-                                    <linearGradient id="woodGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#3e2723"/>
-                                        <stop offset="25%" stop-color="#5d4037"/>
-                                        <stop offset="75%" stop-color="#8d6e63"/>
-                                        <stop offset="100%" stop-color="#3e2723"/>
-                                    </linearGradient>
-                                    <linearGradient id="metalFerrule" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#94a3b8"/>
-                                        <stop offset="20%" stop-color="#f1f5f9"/>
-                                        <stop offset="50%" stop-color="#64748b"/>
-                                        <stop offset="80%" stop-color="#e2e8f0"/>
-                                        <stop offset="100%" stop-color="#475569"/>
-                                    </linearGradient>
-                                    <linearGradient id="paintGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#d4d4d8"/>
-                                        <stop offset="30%" stop-color="#0284c7"/>
-                                        <stop offset="100%" stop-color="#0369a1"/>
-                                    </linearGradient>
-                                    <filter id="brushShadow" x="-20%" y="-20%" width="150%" height="150%">
-                                        <feDropShadow dx="6" dy="10" stdDeviation="4" flood-color="#000" flood-opacity="0.2"/>
-                                    </filter>
-                                </defs>
+  <!-- Engagements, sur la teinte choisie -->
+  <section class="parole" aria-labelledby="t-parole">
+    <h2 id="t-parole">Je travaille seule. Celle qui fait le devis est celle qui tient le rouleau.</h2>
+    <div class="parole-corps">
+      <p>Je m’appelle Camille Dubois et je prends un chantier à la fois. Vous avez mon numéro, pas celui d’un standard. Voici ce que j’écris sur chaque devis :</p>
+      <dl>
+        <div><dt>Le prix signé est le prix payé</dt><dd>Une surprise derrière le papier peint ? Je m’arrête, je vous montre, et rien n’est fait en plus sans votre accord écrit.</dd></div>
+        <div><dt>La marque et la référence</dt><dd>Le pot entamé reste chez vous, avec son étiquette, pour les retouches.</dd></div>
+        <div><dt>30 % à la commande</dt><dd>Le reste à la fin, une fois que nous avons fait le tour de la pièce ensemble.</dd></div>
+        <div><dt>L’assurance décennale</dt><dd>L’attestation est jointe au devis, sans avoir à la demander.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-                                <g>
-                                    <path d="M 50,140 Q 400,30 750,140" fill="none" stroke="#38bdf8" stroke-width="110" stroke-linecap="round" class="paint-stroke" pathLength="100" />
-                                    <path d="M 45,145 Q 390,35 745,145" fill="none" stroke="#0284c7" stroke-width="90" stroke-linecap="round" class="paint-stroke" pathLength="100" />
-                                    <path d="M 55,130 Q 410,25 755,130" fill="none" stroke="#d97706" stroke-width="35" stroke-linecap="round" class="paint-stroke" pathLength="100" />
-                                    <path d="M 65,150 Q 380,45 735,150" fill="none" stroke="#0369a1" stroke-width="15" stroke-linecap="round" class="paint-stroke" pathLength="100" />
-                                </g>
+  <!-- Communes -->
+  <section class="communes" id="communes" aria-labelledby="t-communes">
+    <h2 id="t-communes">Je viens chez vous ?</h2>
+    <div>
+      <p class="liste-communes">Castres, Saïx, Labruguière, Roquecourbe, Soual, Viviers-lès-Montagnes, Navès, Lautrec, Vielmur-sur-Agout, Mazamet, Aussillon, Puylaurens, Réalmont.</p>
+      <p>Votre commune n’y est pas ? Appelez quand même : pour plusieurs pièces, je vais plus loin.</p>
+    </div>
+  </section>
 
-                                <g class="brush-follower">
-                                    <g class="brush-visual" filter="url(#brushShadow)">
-                                        <g transform="rotate(35) translate(0, -20) scale(1.15)">
-                                            <path d="M -18,-160 C -25,-120 -18,-60 -18,-60 L 18,-60 C 18,-60 25,-120 18,-160 C 12,-175 -12,-175 -18,-160 Z" fill="url(#woodGradient)" />
-                                            <path d="M -10,-155 L -10,-60 M 0,-162 L 0,-60 M 10,-155 L 10,-60" stroke="#271412" stroke-width="1.5" opacity="0.3" />
-                                            
-                                            <rect x="-20" y="-60" width="40" height="32" rx="3" fill="url(#metalFerrule)" />
-                                            <line x1="-20" y1="-53" x2="20" y2="-53" stroke="#475569" stroke-width="1.5" />
-                                            <line x1="-20" y1="-48" x2="20" y2="-48" stroke="#f8fafc" stroke-width="1" />
-                                            <line x1="-20" y1="-35" x2="20" y2="-35" stroke="#475569" stroke-width="1.5" />
-                                            <circle cx="-12" cy="-42" r="2.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.5" />
-                                            <circle cx="12" cy="-42" r="2.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.5" />
+  <!-- Devis -->
+  <section class="devis" id="devis" aria-labelledby="t-devis">
+    <div class="devis-intro">
+      <h2 id="t-devis">Parlons de votre mur</h2>
+      <p>Je rappelle sous deux jours ouvrés pour fixer la visite.</p>
+      <p class="grand-tel"><a href="tel:+33639981427">06 39 98 14 27</a></p>
+      <p>Du lundi au vendredi, de 8 h à 18 h. Perchée sur l’échelle, je ne décroche pas : laissez un message, je rappelle le soir même.</p>
+      <p><a class="lien" id="sms" href="sms:+33639981427">Envoyer des photos par SMS</a></p>
+    </div>
+    <!-- Remplacer VOTRE_ID par l'identifiant Formspree du client pour activer l'envoi -->
+    <form id="form-devis" action="https://formspree.io/f/VOTRE_ID" method="post" novalidate>
+      <div class="ligne">
+        <p class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required><span class="erreur" id="e-nom"></span></p>
+        <p class="champ"><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required><span class="erreur" id="e-telephone"></span></p>
+      </div>
+      <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required><span class="erreur" id="e-commune"></span></p>
+      <p class="champ"><label for="projet">Votre projet</label><textarea id="projet" name="projet" rows="4" required></textarea><span class="erreur" id="e-projet"></span></p>
+      <p class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <button class="bouton" type="submit">Demander ma visite gratuite</button>
+      <p class="rgpd">Vos réponses servent uniquement à vous rappeler. <a href="mentions-legales.html">Vos droits et vos données</a></p>
+      <p class="retour" id="retour" role="status"></p>
+    </form>
+  </section>
+</main>
 
-                                            <path d="M -18,-28 L 18,-28 L 14,10 C 5,18 -5,18 -14,10 Z" fill="url(#paintGradient)" />
-                                            <path d="M -18,-28 C -12,0 -14,10 -14,10" stroke="#0284c7" stroke-width="3" fill="none" />
-                                            <path d="M -10,-28 C -5,-5 -8,14 -8,14" stroke="#38bdf8" stroke-width="3.5" fill="none" />
-                                            <path d="M 0,-28 C 2,0 0,16 0,16" stroke="#0369a1" stroke-width="4" fill="none" />
-                                            <path d="M 10,-28 C 5,-5 8,14 8,14" stroke="#0284c7" stroke-width="3.5" fill="none" />
-                                            <path d="M 18,-28 C 12,0 14,10 14,10" stroke="#38bdf8" stroke-width="3" fill="none" />
-                                        </g>
-                                    </g>
-                                </g>
-                            </svg>
+<footer class="pied">
+  <p><strong>Camille Dubois</strong>, peintre en bâtiment, 81100 Castres</p>
+  <p>Site de démonstration : l’entreprise, ses prix et ses coordonnées sont fictifs. Conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>.</p>
+  <p><a href="mentions-legales.html">Mentions légales</a></p>
+</footer>
 
-                            <span class="relative z-10 text-white font-serif italic text-5xl sm:text-6xl md:text-[6rem] font-bold text-wipe drop-shadow-[0_4px_12px_rgba(2,132,199,0.4)]">
-                                vos espaces
-                            </span>
-
-                        </div>
-                        
-                        <p class="mt-2 md:mt-4 text-lg md:text-xl text-slate-700 max-w-2xl mx-auto font-medium fade-up delay-subtitle leading-relaxed">
-                            Sublimez votre intérieur avec le <strong class="font-bold text-slate-950">plaisir du travail bien fait</strong> et des finitions professionnelles irréprochables.
-                        </p>
-                        
-                        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto px-4 mt-8 md:mt-10 fade-up delay-buttons">
-                            <button onclick="navigateTo('contact')" class="group relative px-8 py-3.5 bg-gradient-to-r from-amber-600 to-painter hover:from-amber-700 hover:to-sky-700 text-white rounded-full text-base font-semibold transition-all duration-300 shadow-lg shadow-amber-900/20 hover:-translate-y-1">
-                                Demander un devis
-                            </button>
-                            <button onclick="navigateTo('gallery')" class="px-8 py-3.5 bg-white/90 hover:bg-amber-50 border border-amber-900/20 text-slate-800 rounded-full text-base font-semibold transition-all duration-300 shadow-sm hover:shadow hover:-translate-y-1">
-                                Voir nos réalisations
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="bg-gradient-to-r from-amber-100/90 via-stone-100 to-sky-100/90 backdrop-blur-md border-t border-amber-900/10 py-10 relative z-20 shadow-sm">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                        <div class="flex flex-col items-center p-6 rounded-2xl bg-white/80 border border-amber-900/10 shadow-sm hover:shadow-md transition-all">
-                            <div class="w-14 h-14 bg-amber-600 text-white rounded-2xl flex items-center justify-center mb-3 shadow-md shadow-amber-600/20">
-                                <i class="fa-solid fa-paintbrush text-xl"></i>
-                            </div>
-                            <h3 class="text-slate-900 text-base font-semibold">Passion du Détail</h3>
-                            <p class="text-slate-600 mt-1 text-sm">Harmonie des teintes et conseils sur-mesure.</p>
-                        </div>
-                        <div class="flex flex-col items-center p-6 rounded-2xl bg-white/80 border border-amber-900/10 shadow-sm hover:shadow-md transition-all">
-                            <div class="w-14 h-14 bg-painter text-white rounded-2xl flex items-center justify-center mb-3 shadow-md shadow-painter/20">
-                                <i class="fa-solid fa-shield-halved text-xl"></i>
-                            </div>
-                            <h3 class="text-slate-900 text-base font-semibold">Professionnalisme Rigoureux</h3>
-                            <p class="text-slate-600 mt-1 text-sm">Protection des sols, propreté et garantie décennale.</p>
-                        </div>
-                        <div class="flex flex-col items-center p-6 rounded-2xl bg-white/80 border border-amber-900/10 shadow-sm hover:shadow-md transition-all">
-                            <div class="w-14 h-14 bg-emerald-600 text-white rounded-2xl flex items-center justify-center mb-3 shadow-md shadow-emerald-600/20">
-                                <i class="fa-solid fa-face-smile text-xl"></i>
-                            </div>
-                            <h3 class="text-slate-900 text-base font-semibold">Le Plaisir de Rénover</h3>
-                            <p class="text-slate-600 mt-1 text-sm">Un accompagnement chaleureux du premier contact à la fin du chantier.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== PAGE A PROPOS ==================== -->
-        <section id="about" class="page-section bg-gradient-to-br from-amber-100/70 via-orange-50/60 to-stone-200/60 py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row items-center gap-16">
-                    <div class="lg:w-1/2 w-full">
-                        <div class="relative">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-amber-700 via-amber-500 to-stone-400 rounded-3xl transform translate-x-4 translate-y-4 opacity-30"></div>
-                            <img loading="lazy" src="Image/caroline-veronez-XW17Q7NWWIU-unsplash.jpg" alt="L'artisane Peintre au travail" class="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover border-4 border-white">
-                            <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-amber-900/10 flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xl font-bold shadow-md shadow-amber-600/20">15</div>
-                                <div class="text-sm font-semibold text-slate-800 leading-tight">Années<br>d'expérience</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="lg:w-1/2 w-full mt-10 lg:mt-0">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-200/90 text-amber-900 font-bold uppercase tracking-wider text-xs mb-3 shadow-sm">L'Atelier Camille</span>
-                        <h2 class="text-4xl font-bold text-slate-950 mb-6 font-serif">L'art de la couleur et de la précision.</h2>
-                        <p class="text-slate-700 mb-6 text-lg leading-relaxed font-medium">
-                            Bonjour, je suis Camille Dubois, artisane peintre passionnée. Pour moi, chaque coup de pinceau est l'occasion de révéler le potentiel et la beauté d'un lieu de vie.
-                        </p>
-                        <p class="text-slate-700 mb-8 text-lg leading-relaxed font-medium">
-                            Mon engagement allie la créativité des teintes au respect absolu des règles de l'art : préparation minutieuse, propreté irréprochable du chantier et finitions de haute qualité.
-                        </p>
-                        
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-start">
-                                <div class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-check text-xs"></i>
-                                </div>
-                                <span class="text-slate-800 font-semibold">Préparation minutieuse des supports (enduit, ponçage, impression).</span>
-                            </li>
-                            <li class="flex items-start">
-                                <div class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-check text-xs"></i>
-                                </div>
-                                <span class="text-slate-800 font-semibold">Conseils colorimétriques personnalisés pour harmoniser vos pièces.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <div class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-check text-xs"></i>
-                                </div>
-                                <span class="text-slate-800 font-semibold">Assurance garantie décennale et produits éco-responsables.</span>
-                            </li>
-                        </ul>
-                        
-                        <div class="p-4 bg-white/60 rounded-2xl border border-amber-900/10 inline-block shadow-sm">
-                            <span class="font-serif italic font-bold text-xl text-slate-800">Camille Dubois</span>
-                            <p class="text-xs text-slate-500 uppercase tracking-widest font-semibold mt-1">Artisane Peintre & Décoratrice</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== PAGE SERVICES ==================== -->
-        <section id="services" class="page-section bg-gradient-to-br from-sky-100/70 via-teal-50/70 to-slate-200/70 py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-sky-200 text-sky-900 font-bold uppercase tracking-wider text-xs mb-3 shadow-sm">Nos Prestations</span>
-                    <h2 class="text-4xl font-bold text-slate-950 font-serif">Ce que nous réalisons pour vous</h2>
-                    <div class="w-24 h-1.5 bg-gradient-to-r from-sky-500 via-painter to-teal-600 mx-auto mt-6 rounded-full shadow-sm"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Service 1 -->
-                    <div class="service-card bg-gradient-to-b from-white to-sky-50/90 rounded-3xl overflow-hidden border border-sky-200 shadow-md">
-                        <img loading="lazy" src="Image/nathan-van-egmond-q9QVDa-EPgM-unsplash.jpg" alt="Peinture Intérieure" class="w-full h-52 object-cover">
-                        <div class="p-8">
-                            <div class="w-14 h-14 bg-sky-600 text-white rounded-2xl flex items-center justify-center mb-6 text-xl shadow-md shadow-sky-600/20">
-                                <i class="fa-solid fa-fill-drip"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold text-slate-950 mb-3 font-serif">Peinture Intérieure</h3>
-                            <p class="text-slate-700 leading-relaxed font-medium">
-                                Rénovation murs et plafonds. Peinture mate, velours ou satinée. Application d'enduits décoratifs pour donner du cachet à vos pièces.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="service-card bg-gradient-to-b from-white to-teal-50/90 rounded-3xl overflow-hidden border border-teal-200 shadow-md">
-                        <img loading="lazy" src="Image/simon-lohmann-jGuuX9DvLv0-unsplash.jpg" alt="Peinture Extérieure" class="w-full h-52 object-cover">
-                        <div class="p-8">
-                            <div class="w-14 h-14 bg-teal-600 text-white rounded-2xl flex items-center justify-center mb-6 text-xl shadow-md shadow-teal-600/20">
-                                <i class="fa-solid fa-house"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold text-slate-950 mb-3 font-serif">Peinture Extérieure</h3>
-                            <p class="text-slate-700 leading-relaxed font-medium">
-                                Ravalement de façade, boiseries (volets, portails) et ferronneries. Traitements hydrofuges durables pour protéger votre habitat.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="service-card bg-gradient-to-b from-white to-slate-100/90 rounded-3xl overflow-hidden border border-slate-300 shadow-md">
-                        <img loading="lazy" src="Image/derick-mckinney-VxqCVANxdTc-unsplash.jpg" alt="Revêtements Sols & Murs" class="w-full h-52 object-cover">
-                        <div class="p-8">
-                            <div class="w-14 h-14 bg-slate-700 text-white rounded-2xl flex items-center justify-center mb-6 text-xl shadow-md shadow-slate-700/20">
-                                <i class="fa-solid fa-layer-group"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold text-slate-950 mb-3 font-serif">Revêtements Sols & Murs</h3>
-                            <p class="text-slate-700 leading-relaxed font-medium">
-                                Pose de papiers peints panoramiques, toiles de verre, parquets flottants et sols souples avec une préparation impeccable.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mt-16 bg-gradient-to-r from-sky-700 via-painter to-teal-700 rounded-3xl p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between shadow-xl shadow-sky-900/25">
-                    <div>
-                        <h3 class="text-2xl md:text-3xl font-bold mb-2 font-serif">Un projet spécifique en tête ?</h3>
-                        <p class="text-sky-100 text-lg font-medium">Nous nous adaptons à toutes vos envies créatives sur-mesure.</p>
-                    </div>
-                    <button onclick="navigateTo('contact')" class="mt-6 md:mt-0 bg-white text-sky-900 hover:bg-sky-50 px-8 py-3.5 rounded-full font-bold transition-all shadow-lg">
-                        Discutons de votre projet
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== PAGE GALERIE ==================== -->
-        <section id="gallery" class="page-section bg-gradient-to-br from-amber-50 via-sky-100/80 to-stone-200/70 py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-200 text-amber-900 font-bold uppercase tracking-wider text-xs mb-3 shadow-sm">Notre Portfolio</span>
-                    <h2 class="text-4xl font-bold font-serif text-slate-950">Nos dernières réalisations</h2>
-                    <p class="mt-4 text-slate-700 max-w-2xl mx-auto font-medium">Un aperçu de nos chantiers récents, avant/après et finitions décoratives.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer h-72 shadow-xl border border-amber-900/10">
-                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800" alt="Salon Contemporain" class="w-full h-full object-cover">
-                        <div class="gallery-item-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
-                            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-amber-200"></i>
-                            <span class="font-bold text-xl font-serif">Salon Contemporain</span>
-                            <span class="text-sm text-amber-100">Peinture mate veloutée</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer h-72 lg:col-span-2 shadow-xl border border-amber-900/10">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Rénovation Extérieure" class="w-full h-full object-cover">
-                        <div class="gallery-item-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
-                            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-amber-200"></i>
-                            <span class="font-bold text-xl font-serif">Rénovation Extérieure</span>
-                            <span class="text-sm text-amber-100">Ravalement complet de façade</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer h-72 shadow-xl border border-amber-900/10">
-                        <img loading="lazy" src="Image/sr-lee-5UuMPgXHekA-unsplash.jpg" alt="Chambre d'enfant" class="w-full h-full object-cover">
-                        <div class="gallery-item-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
-                            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-amber-200"></i>
-                            <span class="font-bold text-xl font-serif">Chambre d'enfant</span>
-                            <span class="text-sm text-amber-100">Papier peint panoramique & teintes douces</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer h-72 shadow-xl border border-amber-900/10">
-                        <img loading="lazy" src="Image/wolfgang-weiser-fL9qgr9Q0Cw-unsplash.jpg" alt="Cage d'escalier" class="w-full h-full object-cover">
-                        <div class="gallery-item-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
-                            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-amber-200"></i>
-                            <span class="font-bold text-xl font-serif">Cage d'escalier</span>
-                            <span class="text-sm text-amber-100">Enduit décoratif texturé</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer h-72 shadow-xl border border-amber-900/10">
-                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800" alt="Cuisine Moderne" class="w-full h-full object-cover">
-                        <div class="gallery-item-overlay absolute inset-0 flex flex-col items-center justify-center text-white p-4 text-center">
-                            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-amber-200"></i>
-                            <span class="font-bold text-xl font-serif">Cuisine Moderne</span>
-                            <span class="text-sm text-amber-100">Peinture lessivable finition satinée</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== PAGE CONTACT ==================== -->
-        <section id="contact" class="page-section bg-gradient-to-br from-emerald-100/70 via-stone-100 to-amber-100/70 py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                    
-                    <div>
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-200 text-emerald-900 font-bold uppercase tracking-wider text-xs mb-3 shadow-sm">Contact</span>
-                        <h2 class="text-4xl font-bold text-slate-950 mb-6 font-serif">Demandez votre devis gratuit</h2>
-                        <p class="text-slate-700 mb-8 text-lg leading-relaxed font-medium">
-                            Vous avez un projet de rénovation ou de décoration ? Contactez-nous pour une visite sur place, des conseils avisés et un chiffrage précis, sans engagement.
-                        </p>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-start">
-                                <div class="w-14 h-14 bg-emerald-700 text-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-900/20 text-xl">
-                                    <i class="fa-solid fa-phone"></i>
-                                </div>
-                                <div class="ml-4 pt-2">
-                                    <h4 class="text-lg font-bold text-slate-950">Téléphone</h4>
-                                    <p class="text-slate-700 mt-1 font-semibold">06 12 34 56 78</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="w-14 h-14 bg-amber-700 text-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-amber-900/20 text-xl">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div class="ml-4 pt-2">
-                                    <h4 class="text-lg font-bold text-slate-950">Email</h4>
-                                    <p class="text-slate-700 mt-1 font-semibold">contact@atelier-camille-peinture.fr</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="w-14 h-14 bg-sky-700 text-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md shadow-sky-900/20 text-xl">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <div class="ml-4 pt-2">
-                                    <h4 class="text-lg font-bold text-slate-950">Zone d'intervention</h4>
-                                    <p class="text-slate-700 mt-1 font-semibold">Tarn (Castres, Soual et environs)</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-10 bg-white/90 backdrop-blur rounded-3xl h-48 w-full overflow-hidden relative shadow-md border border-emerald-200">
-                             <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=800" alt="Carte zone d'intervention" class="w-full h-full object-cover">
-                        </div>
-                    </div>
-
-                    <div class="bg-gradient-to-b from-white to-emerald-50/80 rounded-3xl shadow-xl border border-emerald-200 p-8 md:p-10 backdrop-blur">
-                        <h3 class="text-2xl font-bold text-slate-950 mb-6 font-serif">Envoyez-nous un message</h3>
-                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-sm font-semibold text-slate-800 mb-1">Nom / Prénom</label>
-                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none transition-all bg-white shadow-sm font-medium" placeholder="Jean Dupont">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-semibold text-slate-800 mb-1">Téléphone</label>
-                                    <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none transition-all bg-white shadow-sm font-medium" placeholder="06 00 00 00 00">
-                                </div>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-800 mb-1">Email</label>
-                                <input type="email" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none transition-all bg-white shadow-sm font-medium" placeholder="jean@exemple.com">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-800 mb-1">Type de travaux</label>
-                                <select class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none bg-white shadow-sm transition-all font-semibold text-slate-800">
-                                    <option>Peinture intérieure</option>
-                                    <option>Ravalement / Extérieur</option>
-                                    <option>Pose de revêtements</option>
-                                    <option>Autre demande</option>
-                                </select>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-800 mb-1">Détails de votre projet</label>
-                                <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none transition-all bg-white shadow-sm resize-none font-medium" placeholder="Décrivez la surface, les pièces concernées..."></textarea>
-                            </div>
-                            
-                            <button type="submit" class="w-full bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-emerald-900/20 flex justify-center items-center">
-                                <span>Envoyer ma demande</span>
-                                <i class="fa-solid fa-paper-plane ml-2"></i>
-                            </button>
-                            
-                            <div id="formSuccess" class="hidden mt-4 p-4 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-xl text-center font-bold">
-                                Message envoyé avec succès ! Nous vous recontactons très vite.
-                            </div>
-                        </form>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="bg-gradient-to-br from-slate-950 via-amber-950/60 to-emerald-950 text-slate-300 py-12 mt-auto border-t border-emerald-900/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div class="col-span-1 md:col-span-2">
-                <div class="flex items-center mb-4">
-                    <div class="w-8 h-8 rounded-lg bg-amber-700 flex items-center justify-center text-white mr-2 shadow-md shadow-amber-900/30">
-                        <i class="fa-solid fa-paint-roller"></i>
-                    </div>
-                    <span class="font-serif font-bold text-xl text-white tracking-tight">Atelier<span class="text-amber-500">Camille</span></span>
-                </div>
-                <p class="text-sm mb-4 max-w-xs text-slate-300">Artisane peintre qualifiée. Qualité, propreté et respect des délais garantis pour tous vos chantiers de rénovation dans le Tarn.</p>
-                <div class="flex space-x-4">
-                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-700 hover:text-white flex items-center justify-center transition-colors shadow-sm"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-700 hover:text-white flex items-center justify-center transition-colors shadow-sm"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Navigation</h4>
-                <ul class="space-y-2.5 text-sm">
-                    <li><button onclick="navigateTo('home')" class="hover:text-amber-400 transition-colors font-medium">Accueil</button></li>
-                    <li><button onclick="navigateTo('about')" class="hover:text-amber-400 transition-colors font-medium">À propos</button></li>
-                    <li><button onclick="navigateTo('services')" class="hover:text-amber-400 transition-colors font-medium">Services</button></li>
-                    <li><button onclick="navigateTo('gallery')" class="hover:text-amber-400 transition-colors font-medium">Réalisations</button></li>
-                </ul>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Légal</h4>
-                <ul class="space-y-2.5 text-sm">
-                    <li><a href="#" class="hover:text-amber-400 transition-colors font-medium">Mentions légales</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition-colors font-medium">Politique de confidentialité</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition-colors font-medium">CGV</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="border-t border-slate-800/80 mt-10 pt-8 text-center text-sm text-slate-400 font-medium">
-            &copy; 2026 Atelier Camille Peinture. Tous droits réservés.<br><span style="opacity:.8">Site de démonstration réalisé par Vitrine &amp; Co · entreprise et tarifs fictifs.</span>
-        </div>
-    </footer>
-
-    <script>
-        function navigateTo(pageId) {
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active-link', 'text-painter');
-                link.classList.add('text-slate-700');
-            });
-            
-            const activeNav = document.getElementById('nav-' + pageId);
-            if (activeNav) {
-                activeNav.classList.remove('text-slate-700');
-                activeNav.classList.add('active-link', 'text-painter');
-            }
-
-            const sections = document.querySelectorAll('.page-section');
-            sections.forEach(sec => {
-                sec.classList.remove('active');
-            });
-
-            const targetSection = document.getElementById(pageId);
-            
-            setTimeout(() => {
-                targetSection.classList.add('active');
-                
-                const heroContent = document.getElementById('hero-content');
-                if(pageId === 'home') {
-                    heroContent.classList.remove('animate-brush');
-                    void heroContent.offsetWidth; 
-                    heroContent.classList.add('animate-brush');
-                } else {
-                    heroContent.classList.remove('animate-brush');
-                }
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                
-            }, 50);
-
-            document.getElementById('mobile-menu').classList.add('hidden');
-        }
-
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            
-            const formSuccess = document.getElementById('formSuccess');
-            const form = document.getElementById('contactForm');
-            
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi...';
-            submitBtn.disabled = true;
-            
-            setTimeout(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-                form.reset();
-                formSuccess.classList.remove('hidden');
-                
-                setTimeout(() => {
-                    formSuccess.classList.add('hidden');
-                }, 5000);
-            }, 1000);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('hero-content').classList.add('animate-brush');
-        });
-    </script>
+<div class="barre" id="barre"><a href="tel:+33639981427">Appeler</a><a href="#devis">Devis gratuit</a></div>
+<script src="js/main.js" defer></script>
 </body>
 </html>
