@@ -39,11 +39,12 @@
 
   // --- Estimation : mêmes prix que le tableau
   const ETATS = {
-    bon: { min: 24, max: 29, texte: 'Sous-couche et deux couches' },
-    reprise: { min: 32, max: 39, texte: 'Rebouchage, enduit, ponçage, sous-couche et deux couches' },
-    papier: { min: 37, max: 45, texte: 'Papier peint décollé, enduit, sous-couche et deux couches' }
+    bon: { min: 26, max: 31, texte: 'Sous-couche et deux couches' },
+    reprise: { min: 38, max: 46, texte: 'Rebouchage, enduit, ponçage, sous-couche et deux couches' },
+    papier: { min: 43, max: 52, texte: 'Papier peint décollé, enduit, sous-couche et deux couches' }
   };
-  const PLAFOND = { min: 26, max: 31 };
+  const PLAFOND = { min: 28, max: 34 };
+  let minuteur;
   const euros = (n) => (Math.round(n / 10) * 10).toLocaleString('fr-FR');
   const projet = $('#projet');
   let auto = '';
@@ -62,6 +63,11 @@
     $('#t-montant').textContent = `${euros(min)} à ${euros(max)} €`;
     $('#t-detail').innerHTML = [`Environ ${murs} m² de murs`, e.texte, plafond ? `Plafond de ${s} m² compris` : 'Plafond non compris', 'Peinture, protection et nettoyage compris']
       .map((x) => `<li>${x}</li>`).join('');
+    $('#d-piece').textContent = `${s} m²${plafond ? ' avec plafond' : ''}`;
+    $('#d-montant').textContent = $('#t-montant').textContent;
+    // Lecteur d'écran : une seule annonce, une fois le réglage terminé
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => { $('#annonce').textContent = `Estimation : ${$('#t-montant').textContent}`; }, 700);
     // Le projet se remplit tout seul tant que le visiteur n'a rien écrit
     const etats = { bon: 'murs sains', reprise: 'murs à reprendre', papier: 'papier peint à décoller' };
     const texte = `Pièce de ${s} m², ${etats[etat]}, ${plafond ? 'avec' : 'sans'} le plafond. Teinte envisagée : ${teinte.nom}.`;
@@ -82,6 +88,7 @@
     else { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', err.id); }
     return ok;
   }
+  const montrer = () => retour.scrollIntoView({ block: 'center' });
   const champs = Object.keys(MESSAGES).map((id) => $('#' + id));
   champs.forEach((c) => c.addEventListener('input', () => { if (c.getAttribute('aria-invalid')) controler(c); }));
   form.addEventListener('submit', async (e) => {
@@ -91,6 +98,7 @@
     if (faux.length) { faux[0].focus(); return; }
     if (form.action.includes('VOTRE_ID')) {
       retour.textContent = 'Démonstration : rien n’a été envoyé. Sur le vrai site, votre demande arriverait directement chez l’entreprise.';
+      montrer();
       return;
     }
     const bouton = form.querySelector('button');
@@ -102,8 +110,14 @@
       retour.textContent = 'Demande bien reçue. Je vous rappelle sous deux jours ouvrés.';
     } catch (_) {
       retour.textContent = 'L’envoi n’a pas marché. Appelez-moi au 06 39 98 14 27.';
-    } finally { bouton.disabled = false; }
+    } finally { bouton.disabled = false; montrer(); }
   });
+
+  // --- Menu mobile : se referme après un choix ou avec Échap
+  const menu = $('#menu');
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
   // --- Barre mobile : elle s'efface devant le formulaire
   if ('IntersectionObserver' in window) {

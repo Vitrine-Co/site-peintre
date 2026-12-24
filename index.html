@@ -17,8 +17,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.nuancier,.avis-peintre,#calcul,.ticket{display:none!important}</style></noscript>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HousePainter","name":"Camille Dubois, peintre en bâtiment","description":"Entreprise fictive, site de démonstration Vitrine & Co.","url":"https://vitrine-co.github.io/site-peintre/","image":"https://vitrine-co.github.io/site-peintre/partage.jpg","telephone":"+33639981427","address":{"@type":"PostalAddress","addressLocality":"Castres","postalCode":"81100","addressRegion":"Tarn","addressCountry":"FR"},"areaServed":["Castres","Mazamet","Labruguière","Saïx","Soual","Lautrec","Vielmur-sur-Agout","Roquecourbe","Puylaurens","Réalmont"],"openingHours":"Mo-Fr 08:00-18:00"}
+{"@context":"https://schema.org","@type":"HousePainter","name":"Camille Dubois, peintre en bâtiment","description":"Entreprise fictive, site de démonstration Vitrine & Co.","url":"https://vitrine-co.github.io/site-peintre/","image":"https://vitrine-co.github.io/site-peintre/partage.jpg","telephone":"+33639981427","address":{"@type":"PostalAddress","addressLocality":"Castres","postalCode":"81100","addressRegion":"Tarn","addressCountry":"FR"},"areaServed":["Castres","Mazamet","Labruguière","Saïx","Soual","Lautrec","Vielmur-sur-Agout","Roquecourbe","Puylaurens","Réalmont","Viviers-lès-Montagnes","Navès","Aussillon"],"openingHours":"Mo-Fr 08:00-18:00"}
 </script>
 </head>
 <body>
@@ -33,6 +34,9 @@
     <a href="#communes">Communes</a>
   </nav>
   <a class="tel" href="tel:+33639981427">06 39 98 14 27</a>
+  <details class="menu" id="menu"><summary>Menu</summary>
+    <nav aria-label="Menu"><a href="#prix">Estimer ma pièce et voir les prix</a><a href="#chantier">Le chantier, jour par jour</a><a href="#travaux">Ce que je peins</a><a href="#questions">Vos questions</a><a href="#communes">Communes desservies</a><a href="#devis">Demander un devis</a></nav>
+  </details>
 </header>
 
 <main id="contenu">
@@ -41,9 +45,9 @@
   <section class="essai" aria-labelledby="titre">
     <div class="essai-texte">
       <h1 id="titre">Peintre à Castres. Essayez la couleur avant que j’ouvre le pot.</h1>
-      <p class="chapo">Touchez une teinte : le mur se repeint. Je viens ensuite la poser en vrai, chez vous, sur trois carrés d’essai.</p>
+      <p class="chapo">Un écran trompe toujours un peu. Avant le chantier, je viens poser votre teinte en vrai, sur trois carrés d’essai.</p>
       <fieldset class="nuancier">
-        <legend>Choisissez une teinte pour le mur</legend>
+        <legend>Touchez une teinte, le mur se repeint</legend>
         <div class="pots" id="pots"></div>
       </fieldset>
       <p class="avis-peintre" id="conseil" aria-live="polite"></p>
@@ -64,6 +68,8 @@
     <div class="prix-calcul">
       <h2 id="t-prix">Combien pour votre pièce ?</h2>
       <p>Une fourchette honnête en trois réponses. Le prix ferme vient après ma visite, qui est gratuite.</p>
+      <p class="direct" aria-hidden="true"><span id="d-piece"></span><strong id="d-montant"></strong></p>
+      <p class="lecteur" id="annonce" aria-live="polite"></p>
       <form id="calcul">
         <div class="champ">
           <label for="surface">Surface au sol : <output id="surface-lue" for="surface">12 m²</output></label>
@@ -79,20 +85,19 @@
         <label class="choix seul"><input type="checkbox" id="plafond"><span>Peindre aussi le plafond</span></label>
       </form>
     </div>
-    <div class="ticket" aria-live="polite">
+    <div class="ticket">
       <p class="ticket-piece" id="t-piece"></p>
       <p class="ticket-prix" id="t-montant"></p>
       <ul id="t-detail"></ul>
       <a class="bouton inverse" href="#devis" id="vers-devis">Demander le prix ferme</a>
-      <noscript><p>Comptez 24 à 29 € par m² de mur sain, fournitures comprises.</p></noscript>
     </div>
     <table class="tarifs">
       <caption>Mes prix au m², fournitures et protection comprises</caption>
       <tbody>
-        <tr><th scope="row">Mur sain, sous-couche et deux couches</th><td>24 à 29 €</td></tr>
-        <tr><th scope="row">Mur à reprendre : rebouchage, enduit, ponçage</th><td>32 à 39 €</td></tr>
-        <tr><th scope="row">Mur avec papier peint à décoller</th><td>37 à 45 €</td></tr>
-        <tr><th scope="row">Plafond</th><td>26 à 31 €</td></tr>
+        <tr><th scope="row">Mur sain, sous-couche et deux couches</th><td>26 à 31 €</td></tr>
+        <tr><th scope="row">Mur à reprendre : rebouchage, enduit, ponçage</th><td>38 à 46 €</td></tr>
+        <tr><th scope="row">Mur avec papier peint à décoller</th><td>43 à 52 €</td></tr>
+        <tr><th scope="row">Plafond</th><td>28 à 34 €</td></tr>
         <tr><th scope="row">Porte et son cadre, les deux faces</th><td>140 € pièce</td></tr>
         <tr><th scope="row">Volet battant, décapé et repeint</th><td>95 € pièce</td></tr>
       </tbody>
@@ -103,16 +108,16 @@
   <!-- Le chantier, couche par couche -->
   <section class="chantier" id="chantier" aria-labelledby="t-chantier">
     <div class="intro">
-      <h2 id="t-chantier">Une chambre de 12 m², du lundi au jeudi</h2>
-      <p>La couleur n’arrive que le mercredi. Tout ce qui la fait tenir se passe avant.</p>
+      <h2 id="t-chantier">Une chambre de 12 m², en trois jours</h2>
+      <p>Ici, des murs avec des trous et des fissures à reprendre : 1 100 à 1 330 €. La couleur n’arrive que le mardi soir, tout ce qui la fait tenir se passe avant.</p>
     </div>
     <ol class="couches">
-      <li class="c-enduit"><h3>Lundi</h3><p>Je couvre le sol et les meubles, je démonte les prises, je rebouche les trous et les fissures.</p></li>
-      <li class="c-appret"><h3>Mardi</h3><p>Je ponce, j’aspire, je passe la sous-couche. Le mur est blanc, mat, régulier.</p></li>
-      <li class="c-une"><h3>Mercredi</h3><p>Première couche. Elle est toujours un peu inégale, c’est normal : ne jugez pas la teinte ce soir.</p></li>
-      <li class="c-deux"><h3>Jeudi</h3><p>Seconde couche, puis je retire l’adhésif des plinthes tant qu’elle est fraîche. Je remonte les prises et je passe l’aspirateur.</p></li>
+      <li class="c-enduit"><h3>Lundi</h3><p>Je couvre le sol, je démonte les prises, je rebouche les trous et les fissures. L’enduit sèche pendant la nuit.</p></li>
+      <li class="c-appret"><h3>Mardi matin</h3><p>Je ponce, j’aspire, je passe la sous-couche. Le mur est blanc, mat, régulier.</p></li>
+      <li class="c-une"><h3>Mardi soir</h3><p>Première couche. Elle est toujours un peu inégale, c’est normal : ne jugez pas encore la teinte.</p></li>
+      <li class="c-deux"><h3>Mercredi</h3><p>Seconde couche, puis je retire l’adhésif des plinthes tant qu’elle est fraîche. Je remonte les prises et je passe l’aspirateur.</p></li>
     </ol>
-    <p class="apres">Vous dormez dans la chambre dès le vendredi. Pour accrocher les cadres, attendez deux semaines.</p>
+    <p class="apres">Si vos murs sont sains, comptez deux jours. Vous redormez dans la chambre dès le lendemain.</p>
   </section>
 
   <!-- Travaux -->
@@ -133,10 +138,10 @@
       </div>
     </article>
     <article class="t-c">
-      <img src="img/facade.webp" loading="lazy" alt="Façade rouge aux volets vert foncé, un homme sur une échelle devant une fenêtre">
+      <img src="img/volets.webp" width="904" height="730" loading="lazy" alt="Fenêtre aux volets de bois peints en vert foncé, sur une façade rouge">
       <div>
-        <h3>Façades et volets</h3>
-        <p>D’avril à octobre, quand le mur est sec. Près de la cathédrale ou d’un monument classé, la couleur demande l’accord de la mairie : je prépare le dossier avec vous.</p>
+        <h3>Volets et façades</h3>
+        <p>Les volets se décapent à l’atelier, je les rapporte peints et je les repose. Les façades se font d’avril à octobre, quand le mur est sec. Près de la cathédrale ou d’un monument classé, la couleur demande l’accord de la mairie : je prépare le dossier avec vous.</p>
       </div>
     </article>
     <p class="legende">Photos d’illustration : ces chantiers ne sont pas les miens.</p>
@@ -146,33 +151,47 @@
   <section class="parole" aria-labelledby="t-parole">
     <h2 id="t-parole">Je travaille seule. Celle qui fait le devis est celle qui tient le rouleau.</h2>
     <div class="parole-corps">
-      <p>Je m’appelle Camille Dubois et je prends un chantier à la fois. Vous avez mon numéro, pas celui d’un standard. Voici ce que j’écris sur chaque devis :</p>
+      <p>J’ai passé mon CAP de peintre à Castres, puis neuf ans dans l’équipe d’un patron de Mazamet. Je suis à mon compte depuis 2018, avec un petit atelier à Lameilhé où je décape les volets.</p>
+      <p>Je prends un chantier à la fois. Voici ce que j’écris sur chaque devis :</p>
       <dl>
         <div><dt>Le prix signé est le prix payé</dt><dd>Une surprise derrière le papier peint ? Je m’arrête, je vous montre, et rien n’est fait en plus sans votre accord écrit.</dd></div>
         <div><dt>La marque et la référence</dt><dd>Le pot entamé reste chez vous, avec son étiquette, pour les retouches.</dd></div>
         <div><dt>30 % à la commande</dt><dd>Le reste à la fin, une fois que nous avons fait le tour de la pièce ensemble.</dd></div>
-        <div><dt>L’assurance décennale</dt><dd>L’attestation est jointe au devis, sans avoir à la demander.</dd></div>
+        <div><dt>L’assurance décennale</dt><dd>L’attestation est jointe au devis, avec le nom de l’assureur et le numéro du contrat.</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- Communes -->
+  <!-- Questions -->
+  <section class="questions" id="questions" aria-labelledby="t-questions">
+    <h2 id="t-questions">Ce qu’on me demande avant de signer</h2>
+    <dl>
+      <div><dt>Quand pouvez-vous commencer ?</dt><dd>Comptez cinq à six semaines après la signature. Une pièce seule passe parfois plus tôt, entre deux gros chantiers.</dd></div>
+      <div><dt>Qui déplace les meubles ?</dt><dd>Vous videz les étagères et décrochez les cadres. Je pousse le reste au milieu et je le bâche.</dd></div>
+      <div><dt>Dois-je rester chez moi ?</dt><dd>Non. Il me faut l’accès, l’eau et une prise. Je vous envoie une photo du mur chaque soir.</dd></div>
+      <div><dt>Quelle peinture utilisez-vous ?</dt><dd>De l’acrylique lessivable étiquetée A+ pour l’air intérieur. Mate au plafond, veloutée dans une chambre, satinée dans une cuisine.</dd></div>
+    </dl>
+  </section>
+
+  <!-- Communes : positions calculées d'après les coordonnées de chaque mairie, à vol d'oiseau -->
   <section class="communes" id="communes" aria-labelledby="t-communes">
-    <h2 id="t-communes">Je viens chez vous ?</h2>
     <div>
-      <p class="liste-communes">Castres, Saïx, Labruguière, Roquecourbe, Soual, Viviers-lès-Montagnes, Navès, Lautrec, Vielmur-sur-Agout, Mazamet, Aussillon, Puylaurens, Réalmont.</p>
+      <h2 id="t-communes">Je viens chez vous ?</h2>
+      <p>Le déplacement est offert dans ces treize communes, visite comprise.</p>
+      <p>Castres, Saïx, Navès, Viviers-lès-Montagnes, Labruguière, Roquecourbe, Soual, Vielmur-sur-Agout, Lautrec, Aussillon, Mazamet, Puylaurens et Réalmont.</p>
       <p>Votre commune n’y est pas ? Appelez quand même : pour plusieurs pièces, je vais plus loin.</p>
     </div>
+    <svg class="carte" viewBox="6 14 664 636" role="img" aria-label="Carte des 13 communes autour de Castres, avec des repères à 10 et 20 kilomètres"><circle class="zone" cx="352" cy="332" r="310"/><circle class="zone" cx="352" cy="332" r="155"/><text class="km" x="464" y="213">10 km</text><text class="km" x="528" y="106">20 km</text><circle cx="352" cy="332" r="11"/><text x="370" y="338" text-anchor="start" class="grand">Castres</text><circle cx="277" cy="372" r="6"/><text x="264" y="378" text-anchor="end">Saïx</text><circle cx="381" cy="449" r="6"/><text x="394" y="455" text-anchor="start">Labruguière</text><circle cx="416" cy="232" r="6"/><text x="429" y="238" text-anchor="start">Roquecourbe</text><circle cx="197" cy="418" r="6"/><text x="184" y="424" text-anchor="end">Soual</text><circle cx="275" cy="420" r="6"/><text x="275" y="447" text-anchor="middle">Viviers-lès-Montagnes</text><circle cx="326" cy="401" r="6"/><text x="339" y="407" text-anchor="start">Navès</text><circle cx="226" cy="160" r="6"/><text x="213" y="166" text-anchor="end">Lautrec</text><circle cx="165" cy="304" r="6"/><text x="165" y="290" text-anchor="middle">Vielmur-sur-Agout</text><circle cx="518" cy="528" r="6"/><text x="518" y="555" text-anchor="middle">Mazamet</text><circle cx="489" cy="516" r="6"/><text x="476" y="522" text-anchor="end">Aussillon</text><circle cx="67" cy="392" r="6"/><text x="67" y="419" text-anchor="middle">Puylaurens</text><circle cx="291" cy="36" r="6"/><text x="304" y="42" text-anchor="start">Réalmont</text></svg>
   </section>
 
   <!-- Devis -->
   <section class="devis" id="devis" aria-labelledby="t-devis">
     <div class="devis-intro">
       <h2 id="t-devis">Parlons de votre mur</h2>
-      <p>Je rappelle sous deux jours ouvrés pour fixer la visite.</p>
+      <p>Remplissez le formulaire, je réponds sous deux jours ouvrés. Plus pressé ? Appelez.</p>
       <p class="grand-tel"><a href="tel:+33639981427">06 39 98 14 27</a></p>
-      <p>Du lundi au vendredi, de 8 h à 18 h. Perchée sur l’échelle, je ne décroche pas : laissez un message, je rappelle le soir même.</p>
-      <p><a class="lien" id="sms" href="sms:+33639981427">Envoyer des photos par SMS</a></p>
+      <p>Du lundi au vendredi, de 8 h à 18 h. Perchée sur l’échelle, je ne décroche pas : si vous laissez un message vocal, je rappelle le soir même.</p>
+      <p><a class="lien" id="sms" href="sms:+33639981427?&amp;body=Bonjour%20Camille%2C%20voici%20les%20photos%20de%20ma%20pi%C3%A8ce.%20Ma%20commune%20%3A%20">Envoyer des photos par SMS</a></p>
     </div>
     <!-- Remplacer VOTRE_ID par l'identifiant Formspree du client pour activer l'envoi -->
     <form id="form-devis" action="https://formspree.io/f/VOTRE_ID" method="post" novalidate>
@@ -192,7 +211,7 @@
 
 <footer class="pied">
   <p><strong>Camille Dubois</strong>, peintre en bâtiment, 81100 Castres</p>
-  <p>Site de démonstration : l’entreprise, ses prix et ses coordonnées sont fictifs. Conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>.</p>
+  <p>Site de démonstration : Camille Dubois, son parcours, ses prix et ses coordonnées sont fictifs. Sur le site d’un vrai client, son SIRET et son assureur s’affichent ici. Conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>.</p>
   <p><a href="mentions-legales.html">Mentions légales</a></p>
 </footer>
 
