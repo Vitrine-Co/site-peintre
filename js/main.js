@@ -50,7 +50,8 @@
   };
   const PLAFOND = { min: 28, max: 34 };
   let minuteur;
-  const euros = (n) => (Math.round(n / 10) * 10).toLocaleString('fr-FR');
+  const euros = (n) => n.toLocaleString('fr-FR');
+  const rond = (n) => Math.round(n / 10) * 10;   // les prix au m² s'arrondissent à la dizaine, les prix à la pièce jamais
   const projet = $('#projet');
   let auto = '';
 
@@ -71,14 +72,13 @@
     const murs = sans ? 0 : Math.round(seul ? cote : cote * 4 * 0.85);
     // Une ligne par poste : libellé, prix bas, prix haut
     const postes = [];
-    if (murs) postes.push([`Environ ${murs} m² de ${seul ? 'mur' : 'murs'}. ${e.texte}`, murs * e.min, murs * e.max]);
-    if (plafond) postes.push([`Plafond de ${s} m²`, s * PLAFOND.min, s * PLAFOND.max]);
+    if (murs) postes.push([`Environ ${murs} m² de ${seul ? 'mur' : 'murs'}. ${e.texte}`, rond(murs * e.min), rond(murs * e.max)]);
+    if (plafond) postes.push([`Plafond de ${s} m²`, rond(s * PLAFOND.min), rond(s * PLAFOND.max)]);
     for (const [n, mot] of [['portes', 'porte'], ['volets', 'volet']])
       if (nombre[n]) postes.push([`${pluriel(nombre[n], mot)}${n === 'portes' ? ', avec le cadre' : nombre[n] > 1 ? ', décapés et repeints' : ', décapé et repeint'}`, nombre[n] * UNITE[n], nombre[n] * UNITE[n]]);
     const ecart = (a, b) => euros(a) === euros(b) ? `${euros(a)} €` : `${euros(a)} à ${euros(b)} €`;
-    // Le total additionne les montants arrondis affichés, il tombe donc toujours juste
-    const rond = (n) => Math.round(n / 10) * 10;
-    const bas = postes.reduce((t, p) => t + rond(p[1]), 0), haut = postes.reduce((t, p) => t + rond(p[2]), 0);
+    // Le total additionne les montants affichés, il tombe donc toujours juste
+    const bas = postes.reduce((t, p) => t + p[1], 0), haut = postes.reduce((t, p) => t + p[2], 0);
     const vide = !postes.length;
     const montant = vide ? 'À vous de choisir' : ecart(Math.max(MINIMUM, bas), Math.max(MINIMUM, haut));
     const quoi = sans ? (plafond ? `Plafond de ${s} m²` : 'Portes et volets') : seul ? `Un mur, pièce de ${s} m²` : `Pièce de ${s} m²`;
@@ -122,8 +122,9 @@
 
   // --- Formulaire
   const form = $('#form-devis'), retour = $('#retour');
-  const MESSAGES = { nom: 'Indiquez votre nom.', telephone: 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.', commune: 'Indiquez votre commune.', projet: 'Décrivez votre projet en quelques mots.' };
-  const valide = (c) => c.id === 'telephone' ? /^(\+33|0)[1-9]\d{8}$/.test(c.value.replace(/\(0\)|[\s.\-]/g, '')) : c.value.trim() !== '';
+  const MESSAGES = { nom: 'Indiquez votre nom.', telephone: 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.', commune: 'Indiquez votre commune.', email: 'Vérifiez l’adresse, par exemple nom@exemple.fr, ou laissez vide.', projet: 'Décrivez votre projet en quelques mots.' };
+  const valide = (c) => c.id === 'telephone' ? /^(\+33|0)[1-9]\d{8}$/.test(c.value.replace(/\(0\)|[\s.\-]/g, '')) : c.id === 'email' ? /^$|^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim())
+    : c.value.trim() !== '';
   function controler(c) {
     const ok = valide(c), err = $('#e-' + c.id);
     err.textContent = ok ? '' : MESSAGES[c.id];

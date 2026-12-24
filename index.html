@@ -111,7 +111,7 @@
       <p>La visite et le déplacement sont offerts dans <a href="#communes">treize communes</a>.</p>
     </div>
     </div>
-    <details class="pli tarifs" open><summary><h3>Mes prix au m², fournitures et protection comprises</h3></summary>
+    <div class="tarifs"><h3>Mes prix au m², fournitures et protection comprises</h3>
     <dl>
       <div><dt>Mur sain, sous-couche et deux couches</dt><dd>26 à 31 €</dd></div>
       <div><dt>Mur à reprendre : rebouchage, enduit, ponçage</dt><dd>38 à 46 €</dd></div>
@@ -122,7 +122,7 @@
       <div><dt>Charpente et lambris, avec bloqueur de tanins</dt><dd>44 à 58 €</dd></div>
       <div><dt>Façade, selon la hauteur et l’échafaudage</dt><dd>Après visite</dd></div>
     </dl>
-    </details>
+    </div>
   </section>
 
   <!-- Le chantier, couche par couche -->
@@ -174,11 +174,7 @@
       <h3>Volets et façades</h3>
       <p>Les volets se décapent à l’atelier, je les rapporte peints et je les repose. Les façades se font d’avril à octobre, quand le mur est sec. Près d’un monument classé, la mairie transmet votre couleur à l’architecte des Bâtiments de France : je prépare le dossier avec vous.</p>
     </article>
-    <article class="t-avis">
-      <h3>Mes avis Google</h3>
-      <p>Emplacement d’exemple. Ici s’affichent la note et les trois derniers avis du vrai client, recopiés sans retouche. Cette démonstration n’en invente aucun.</p>
-    </article>
-    <p class="legende">Photos d’illustration : sur le site d’un vrai client, ce sont ses propres chantiers.</p>
+    <p class="legende">Photos d’illustration : sur le site d’un vrai client, ce sont ses propres chantiers, suivis de ses avis Google.</p>
   </section>
 
   <!-- La teinte choisie sous trois lumières : même photo, même détourage que le premier écran -->
@@ -218,12 +214,12 @@
         </table>
         <p>À la commande : 363 €. À la fin du chantier : 847 €.</p>
       </details>
-      <dl>
-        <div><dt>Le prix signé est le prix payé</dt><dd>Une surprise derrière le papier peint ? Je m’arrête, je vous montre, et rien n’est fait en plus sans votre accord écrit.</dd></div>
-        <div><dt>La marque et la référence</dt><dd>Elles sont écrites en face de chaque teinte. Le pot entamé reste chez vous, pour les retouches.</dd></div>
-        <div><dt>30 % à la commande</dt><dd>Le reste à la fin, une fois que nous avons fait le tour de la pièce ensemble.</dd></div>
-        <div><dt>L’assurance décennale</dt><dd>L’attestation est jointe au devis, avec le nom de l’assureur et le numéro du contrat.</dd></div>
-      </dl>
+      <div class="engage">
+        <details class="pli" open><summary><h3>Le prix signé est le prix payé</h3></summary><p>Une surprise derrière le papier peint ? Je m’arrête, je vous montre, et rien n’est fait en plus sans votre accord écrit.</p></details>
+        <details class="pli" open><summary><h3>La marque et la référence</h3></summary><p>Elles sont écrites en face de chaque teinte. Le pot entamé reste chez vous, pour les retouches.</p></details>
+        <details class="pli" open><summary><h3>30 % à la commande</h3></summary><p>Le reste à la fin, une fois que nous avons fait le tour de la pièce ensemble.</p></details>
+        <details class="pli" open><summary><h3>L’assurance décennale</h3></summary><p>L’attestation est jointe au devis, avec le nom de l’assureur et le numéro du contrat.</p></details>
+      </div>
     </div>
   </section>
 
@@ -257,6 +253,8 @@
       <p class="grand-tel"><a href="tel:+33639981427">06 39 98 14 27</a></p>
       <p>Du lundi au vendredi, de 8 h à 18 h. Si je suis sur l’échelle, laissez un message : je rappelle le soir même.</p>
       <p><a class="lien" id="sms" href="sms:+33639981427?&amp;body=Bonjour%20Camille%2C%20voici%20les%20photos%20de%20ma%20pi%C3%A8ce.%20Ma%20commune%20%3A%20">Envoyer des photos par SMS</a></p>
+      <p class="coord"><strong>E-mail</strong> contact@camille-dubois.example<br><strong>Atelier</strong> quartier de Lameilhé, Castres, sur rendez-vous</p>
+      <p class="legende">Coordonnées d’exemple : cette entreprise est fictive.</p>
     </div>
     <!-- Remplacer VOTRE_ID par l'identifiant Formspree du client pour activer l'envoi -->
     <form id="form-devis" action="https://formspree.io/f/VOTRE_ID" method="post" novalidate>
@@ -264,7 +262,10 @@
         <p class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required><span class="erreur" id="e-nom"></span></p>
         <p class="champ"><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required><span class="erreur" id="e-telephone"></span></p>
       </div>
-      <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required><span class="erreur" id="e-commune"></span></p>
+      <div class="ligne">
+        <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required><span class="erreur" id="e-commune"></span></p>
+        <p class="champ"><label for="email">Votre e-mail <span class="fac">(facultatif)</span></label><input id="email" name="email" type="email" autocomplete="email"><span class="erreur" id="e-email"></span></p>
+      </div>
       <p class="champ"><label for="projet">Votre projet</label><span class="aide" id="a-projet">Par exemple : six volets en bois, ou une chambre de 12 m² avec du papier peint.</span><textarea id="projet" aria-describedby="a-projet" data-aide="a-projet" name="projet" rows="4" required></textarea><span class="erreur" id="e-projet"></span></p>
       <p class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <button class="bouton" type="submit">Demander ma visite gratuite</button>

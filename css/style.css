@@ -73,6 +73,10 @@ section{padding:clamp(52px,7.5vw,104px) var(--marge)}
 .pots label:hover span{transform:translateY(-3px)}
 .pots input:checked+span{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--encre)}
 .pots input:focus-visible+span{outline:3px solid var(--encre);outline-offset:7px}
+.fac{font-weight:400;color:var(--gris)}
+.coord{margin-top:12px}
+.coord strong{margin-right:6px}
+@media (max-width:639px) and (min-height:780px){.piece{height:clamp(188px,100svh - 540px,86vw)}.avis-peintre{order:3!important;min-height:5.2em}.actions{order:4!important;margin-top:14px!important}}
 .avis-peintre{order:4;padding:0 var(--marge);margin-top:16px;}
 .actions{order:3;padding:0 var(--marge);margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
 
@@ -102,7 +106,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 /* Rappel du prix pendant le réglage, sur mobile */
 .direct{position:sticky;top:69px;z-index:5;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--teinte);color:var(--sur);padding:10px 16px;margin-top:22px}
 .direct strong{font:850 2rem/1 var(--titre);white-space:nowrap}
-.ticket{background:var(--teinte);color:var(--sur);padding:clamp(24px,4vw,44px);transition:background-color .5s;display:flex;flex-direction:column;align-items:flex-start}
+.ticket{box-shadow:inset 0 0 0 1px rgb(0 0 0/.12);background:var(--teinte);color:var(--sur);padding:clamp(24px,4vw,44px);transition:background-color .5s;display:flex;flex-direction:column;align-items:flex-start}
 .ticket-piece{font-weight:700}
 .ticket-prix{font:850 clamp(3.2rem,2rem + 5vw,6rem)/.9 var(--titre);letter-spacing:-.015em;margin:14px 0 22px}
 .ticket ul{list-style:none;width:100%;margin-bottom:28px}
@@ -116,7 +120,8 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .pli summary::after{content:"+";font:700 1.8rem/1 "Sofia",sans-serif}
 .pli[open] summary::after{content:"−"}
 .pli summary h3{font-size:1.7rem;padding:12px 0}
-.tarifs dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-top:1px solid var(--trait);break-inside:avoid}
+.tarifs h3{font-size:1.7rem;margin-bottom:14px}
+.tarifs dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:10px 0;border-top:1px solid var(--trait);break-inside:avoid}
 .tarifs dd{font-weight:700;white-space:nowrap}
 .cote{display:flex;flex-direction:column;gap:32px}
 .note-prix p{margin-top:10px;max-width:34em}
@@ -126,7 +131,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .chantier .intro{padding:0 var(--marge)}
 .chantier .intro p{margin-top:16px;max-width:34em}
 .couches{list-style:none;margin-top:44px;display:grid}
-.couches li{padding:28px var(--marge) 34px;}
+.couches li{padding:22px var(--marge) 24px;}
 .couches p{margin-top:8px;max-width:30em}
 .c-enduit{background:#dddad3}
 .couches li::before{content:"";display:none}
@@ -153,10 +158,10 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .travaux .legende{margin-top:-20px}
 /* Le rouleau porte aussi la teinte choisie */
 .rouleau{position:relative;isolation:isolate}
-.passe{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/rouleau-peinture.webp) 0 0/100% 100%;mask:url(../img/rouleau-peinture.webp) 0 0/100% 100%;transition:background-color .5s}
+.rouleau img{display:block}
+.passe{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/rouleau-peinture.webp) 50% 50%/cover no-repeat;mask:url(../img/rouleau-peinture.webp) 50% 50%/cover no-repeat;transition:background-color .5s}
 .t-d{border-top:1px solid var(--trait);padding-top:24px}
 .t-d p{max-width:44em}
-.t-avis{border:2px dashed #7c878d;padding:20px 24px}
 .legende{color:var(--gris);font-size:1rem}
 
 /* Trois lumières */
@@ -178,10 +183,9 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .parole{background:var(--teinte);color:var(--sur);transition:background-color .5s;display:grid;gap:36px}
 .parole p{max-width:36em}
 .parole p+p{margin-top:12px}
-.parole dl{margin-top:28px}
-.parole dl div{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--sur) 40%,transparent)}
-.parole dt{font:750 1.7rem/1.1 var(--titre)}
-.parole dd{margin-top:4px;max-width:36em}
+.engage{margin-top:28px}
+.engage summary{border-color:color-mix(in srgb,var(--sur) 40%,transparent)}
+.engage p{max-width:36em;padding-bottom:18px}
 
 /* Questions */
 .questions{display:grid;gap:36px;background:color-mix(in srgb,var(--teinte) 16%,#fff);transition:background-color .5s}
@@ -270,6 +274,10 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .prix-calcul{grid-column:1/7}
  .cote{grid-column:7/-1}
  .avis-peintre{min-height:4.65em}
+ .engage .pli{border-top:1px solid color-mix(in srgb,var(--sur) 40%,transparent);padding-top:6px}
+ .main img{aspect-ratio:1/1}
+ .vue i{-webkit-mask-image:url(../img/mur-1600.webp);mask-image:url(../img/mur-1600.webp)}
+ .vue{background-image:url(../img/piece-1600.webp)}
  .tarifs{grid-column:1/-1}
  .tarifs dl{columns:2;column-gap:64px}
  .couches{grid-template-columns:repeat(4,1fr)}
@@ -284,8 +292,6 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .t-b{grid-column:6/-1}
  .t-c{grid-column:6/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
  .t-d{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:32px}
- .t-avis{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center}
- .t-avis p{margin:0!important}
  .legende{grid-column:1/-1}
  .parole{grid-template-columns:1fr 1fr;gap:72px}
  .plis{display:grid;grid-template-columns:1fr 1fr;gap:26px 72px}
@@ -298,3 +304,6 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .devis{grid-template-columns:1fr 1.15fr;gap:72px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.couche.roule{animation:none!important;transition:none!important}}
+
+/* Téléphone : photo et texte côte à côte, la page raccourcit d'un demi-écran */
+@media (max-width:639px){.t-b,.t-c{display:grid;grid-template-columns:36% 1fr;gap:18px;align-items:start}.travaux .t-b>div:last-child,.travaux .t-c>div:last-child{margin-top:0}.travaux .t-b img,.travaux .t-c img{max-height:none;height:100%;aspect-ratio:3/4;object-position:62% 50%}.travaux .rouleau img{object-position:30% 50%;display:block}.passe{-webkit-mask-position:30% 50%;mask-position:30% 50%}.travaux article p{line-height:1.45}.t-d{padding-top:20px}.couches li{padding-block:18px 20px}}
