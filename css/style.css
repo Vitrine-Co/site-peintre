@@ -17,7 +17,7 @@ a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .evitement{position:absolute;left:-999px;top:0;background:#fff;padding:12px 20px;z-index:20}
 .evitement:focus{left:0}
-section{padding:clamp(60px,7.5vw,104px) var(--marge)}
+section{padding:clamp(52px,7.5vw,104px) var(--marge)}
 .lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* En-tête */
@@ -44,10 +44,10 @@ section{padding:clamp(60px,7.5vw,104px) var(--marge)}
 .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-color:var(--trait-lien);text-decoration-thickness:3px}
 
 /* Premier écran */
-.essai{padding:0;display:grid}
+.essai{padding:0 0 44px;display:grid}
 .essai-texte{padding:24px var(--marge) 32px;display:contents}
 .essai h1{padding:18px var(--marge) 0;order:1;font-size:clamp(2.5rem,10.6vw,4rem)}
-.chapo{padding:0 var(--marge);order:4;margin-top:16px}
+.chapo{padding:0 var(--marge);order:5;margin-top:16px}
 .piece{order:2;position:relative;isolation:isolate;overflow:hidden;margin-top:14px;height:clamp(188px,100svh - 424px,86vw);background:#d9dcdc}
 .piece img,.mur{position:absolute;inset:0;width:100%;height:100%}
 .piece img{object-fit:cover;object-position:60% 100%}
@@ -73,11 +73,11 @@ section{padding:clamp(60px,7.5vw,104px) var(--marge)}
 .pots label:hover span{transform:translateY(-3px)}
 .pots input:checked+span{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--encre)}
 .pots input:focus-visible+span{outline:3px solid var(--encre);outline-offset:7px}
-.avis-peintre{order:3;padding:0 var(--marge);margin-top:16px;min-height:4.65em}
-.actions{order:5;padding:0 var(--marge) 48px;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.avis-peintre{order:4;padding:0 var(--marge);margin-top:16px;}
+.actions{order:3;padding:0 var(--marge);margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
 
-/* Écran court : le nom de la teinte se décale pour ne pas passer sur la porte blanche */
-@media (max-width:639px) and (max-height:760px){.piece .nom-teinte{left:15.5%;right:8px;top:4%;font-size:min(14.6vw,10svh)}}
+/* Écran court : on resserre le cadre pour sortir la porte blanche, le nom reste lisible */
+@media (max-width:639px) and (max-height:760px){.piece img,.mur{transform:scale(1.17);transform-origin:100% 100%}.piece .nom-teinte{top:4%;font-size:min(13vw,8.4svh)}}
 
 /* Prix */
 .prix{display:grid;gap:40px;background:var(--apret)}
@@ -90,7 +90,14 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .aide{color:var(--gris);font-size:1rem}
 .choix{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
 .choix input{width:22px;height:22px;margin:0;accent-color:var(--encre);flex:none}
-.seul{margin-top:12px;padding-top:12px;border-top:1px solid var(--trait)}
+.duo{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.duo legend{grid-column:1/-1}
+.options{margin-top:14px;padding-top:8px;border-top:1px solid var(--trait)}
+.compte{display:flex;align-items:center;min-height:50px}
+.compte span{margin-right:auto}
+.compte button{width:44px;height:44px;font:700 1.4rem/1 "Sofia",sans-serif;color:inherit;background:#fff;border:1px solid #7c878d;border-radius:3px;cursor:pointer}
+.compte button:hover{background:var(--encre);color:#fff}
+.compte output{width:44px;text-align:center;font-weight:700}
 /* Rappel du prix pendant le réglage, sur mobile */
 .direct{position:sticky;top:69px;z-index:5;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--teinte);color:var(--sur);padding:10px 16px;margin-top:22px}
 .direct strong{font:850 2rem/1 var(--titre);white-space:nowrap}
@@ -101,11 +108,16 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .ticket li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--sur) 40%,transparent)}
 .ticket .bouton{margin-top:auto}
 .ticket :focus-visible{outline-color:var(--sur);box-shadow:none}
-.tarifs{width:100%;border-collapse:collapse;margin-top:16px}
-.tarifs caption{text-align:left;font:750 1.9rem/1.05 var(--titre);padding-bottom:14px}
+/* Blocs repliables */
+.pli summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;border-top:1px solid var(--trait)}
+.pli summary::-webkit-details-marker{display:none}
+.pli summary::after{content:"+";font:700 1.8rem/1 "Sofia",sans-serif}
+.pli[open] summary::after{content:"−"}
+.pli summary h3{font-size:1.7rem;padding:12px 0}
+.tarifs table{width:100%;border-collapse:collapse}
 .tarifs th,.tarifs td{text-align:left;font-weight:400;padding:13px 0;border-top:1px solid var(--trait);vertical-align:baseline}
 .tarifs td{text-align:right;font-weight:700;white-space:nowrap;padding-left:20px}
-.note-prix{color:var(--gris);font-size:1rem;max-width:44em}
+.note-prix p{margin-top:10px;max-width:34em}
 
 /* Chantier : quatre états du même mur */
 .chantier{padding-inline:0;padding-bottom:0}
@@ -126,13 +138,28 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .travaux article>div:not(.rouleau){margin-top:18px;max-width:34em}
 .travaux article p{margin-top:8px}
 .travaux img{width:100%;object-fit:cover}
-.t-a img{aspect-ratio:1/1;object-position:70% 60%}
+.t-a img{aspect-ratio:4/3;object-position:70% 62%}
+.travaux .legende{margin-top:-20px}
 /* Le rouleau porte aussi la teinte choisie */
 .rouleau{position:relative;isolation:isolate}
 .passe{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/rouleau-peinture.webp) 0 0/100% 100%;mask:url(../img/rouleau-peinture.webp) 0 0/100% 100%;transition:background-color .5s}
 .t-d{border-top:1px solid var(--trait);padding-top:24px}
 .t-d p{max-width:44em}
 .legende{color:var(--gris);font-size:1rem}
+
+/* Trois lumières */
+.lumieres{padding-inline:0;padding-top:0;padding-bottom:0}
+.lumieres .intro{padding:0 var(--marge)}
+.lumieres .intro p{margin-top:16px;max-width:36em}
+.heures{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;background:var(--encre);color:#fff}
+.heures figure{margin:0}
+.vue{--taille:auto 112%;--place:74% 100%;position:relative;isolation:isolate;height:clamp(230px,38vw,560px);background:url(../img/piece-900.webp) var(--place)/var(--taille) no-repeat}
+.vue i{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/mur-900.webp) var(--place)/var(--taille) no-repeat;mask:url(../img/mur-900.webp) var(--place)/var(--taille) no-repeat;transition:background-color .5s}
+.vue::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply}
+.matin .vue::after{background:linear-gradient(100deg,#d3deea,#a9b9ca)}
+.soir .vue::after{background:radial-gradient(circle at 66% 62%,#ffe9c2 0,#f3c581 26%,#a8763f 62%,#5e4026 100%)}
+.heures figcaption{padding:16px clamp(10px,2.4vw,28px) 24px;font-size:1rem;line-height:1.4}
+.heures strong{display:block;font:750 clamp(1.25rem,1rem + 1.1vw,1.9rem)/1.05 var(--titre);margin-bottom:6px}
 
 /* Parole */
 .parole{background:var(--teinte);color:var(--sur);transition:background-color .5s;display:grid;gap:36px}
@@ -145,9 +172,8 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 
 /* Questions */
 .questions{display:grid;gap:36px;background:color-mix(in srgb,var(--teinte) 16%,#fff);transition:background-color .5s}
-.questions dl{display:grid;gap:30px 72px}
-.questions dt{font:750 1.7rem/1.1 var(--titre)}
-.questions dd{margin-top:6px;max-width:32em}
+.questions summary{border-color:color-mix(in srgb,var(--teinte) 45%,#fff)}
+.questions .pli p{max-width:32em;padding-bottom:18px}
 
 /* Devis type : une feuille posée sur le mur */
 .papier{margin:36px 0 0;background:#fff;color:var(--encre);padding:clamp(20px,3vw,34px);max-width:560px}
@@ -165,9 +191,9 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .carte{width:100%;height:auto;max-width:680px;overflow:visible}
 .carte circle{fill:var(--encre)}
 .carte .zone{fill:var(--teinte);fill-opacity:.2;transition:fill .5s}
-.carte text{font:650 29px var(--titre);fill:var(--encre)}
+.carte text{font:650 30px var(--titre);fill:var(--encre)}
 .carte .grand{font-size:40px;font-weight:850}
-.carte .km{font-size:25px;font-weight:500}
+.carte .km{font-size:29px;font-weight:500}
 
 /* Devis */
 .devis{background:var(--apret);display:grid;gap:40px}
@@ -200,7 +226,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .simple h2{font-size:2rem;margin-top:36px}
 .simple p{margin-top:12px}
 
-@media (max-width:959px){.tete{gap:14px}}
+@media (max-width:959px){.tete{gap:14px}.ticket-piece,.ticket-prix{display:none}.ticket li:first-child{border-top:0}.prix{row-gap:28px}.travaux{gap:40px}}
 @media (max-width:420px){.tete{gap:10px}.tel{font-size:1rem}}
 @media (max-width:349px){.tel{display:none}}
 @media (min-width:640px){
@@ -212,7 +238,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .tete nav{display:flex}
  .barre,.menu,.direct{display:none}
  .pied{padding-bottom:56px;grid-template-columns:1fr 1.6fr auto;gap:40px}
- .essai{grid-template-columns:minmax(400px,38fr) 62fr;min-height:min(calc(100svh - 69px),860px)}
+ .essai{padding:0;grid-template-columns:minmax(400px,38fr) 62fr;min-height:min(calc(100svh - 69px),860px)}
  .essai-texte{display:flex;flex-direction:column;justify-content:center;padding:36px 48px 36px var(--marge)}
  .essai-texte>*{padding-inline:0!important;order:0!important}
  .essai h1{padding:0;font-size:clamp(3rem,4.5vw,4.6rem)}
@@ -220,13 +246,13 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .piece img{object-position:70% 100%}
  .mur{-webkit-mask-image:url(../img/mur-1600.webp);mask-image:url(../img/mur-1600.webp);-webkit-mask-position:70% 100%;mask-position:70% 100%}
  .nom-teinte{left:40px;right:40px;top:5%;font-size:clamp(5rem,10.5vw,10rem)}
- .actions{padding-bottom:0}
  .prix{grid-template-columns:1fr 1fr;gap:56px 72px}
  .prix{grid-template-columns:repeat(12,1fr);column-gap:32px}
  .prix-calcul{grid-column:1/7}
  .ticket{grid-column:7/-1}
+ .avis-peintre{min-height:4.65em}
  .tarifs{grid-column:1/9}
- .note-prix{grid-column:9/-1;align-self:end;padding-bottom:14px}
+ .note-prix{grid-column:9/-1}
  .couches{grid-template-columns:repeat(4,1fr)}
  .couches li{min-height:400px;padding:176px 28px 32px;position:relative}
  .c-enduit::before{display:block!important;position:absolute;inset:0 0 auto;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Cpath d='M232 0l-9 20 12 17-15 23 9 18-13 22 6 16-9 18' stroke='%23989186' stroke-width='1.5'/%3E%3Cpath d='M226 30l7 9-13 21 9 18-11 18' stroke='%23f3f0ea' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M98 104l34-7' stroke='%23f3f0ea' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 50% 0/360px 160px no-repeat}
@@ -241,7 +267,9 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .t-d{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:32px}
  .legende{grid-column:1/-1}
  .parole{grid-template-columns:1fr 1fr;gap:72px}
- .questions dl{grid-template-columns:1fr 1fr}
+ .plis{display:grid;grid-template-columns:1fr 1fr;gap:26px 72px}
+ .pli summary{pointer-events:none;min-height:0;border:0}
+ .pli summary::after{display:none}
  .communes{grid-template-columns:1fr 1.15fr;gap:72px;align-items:center}
  .carte text{font-size:19px}
  .carte .grand{font-size:34px}

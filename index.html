@@ -69,12 +69,17 @@
   <section class="prix" id="prix" aria-labelledby="t-prix">
     <div class="prix-calcul">
       <h2 id="t-prix">Combien pour votre pièce ?</h2>
-      <p>Une fourchette honnête en trois réponses. Le prix ferme vient après ma visite, qui est gratuite.</p>
+      <p>Une fourchette honnête en quelques réponses. Le prix ferme vient après ma visite, qui est gratuite.</p>
       <p class="direct" aria-hidden="true"><span id="d-piece"></span><strong id="d-montant"></strong></p>
       <p class="lecteur" id="annonce" aria-live="polite"></p>
       <form id="calcul">
+        <fieldset class="champ duo">
+          <legend>Que voulez-vous peindre ?</legend>
+          <label class="choix"><input type="radio" name="etendue" value="piece" checked><span>Toute la pièce</span></label>
+          <label class="choix"><input type="radio" name="etendue" value="mur"><span>Un seul mur</span></label>
+        </fieldset>
         <div class="champ">
-          <label for="surface">Surface au sol : <output id="surface-lue" for="surface">12 m²</output></label>
+          <label for="surface">Surface au sol de la pièce : <output id="surface-lue" for="surface">12 m²</output></label>
           <input type="range" id="surface" min="6" max="50" value="12" step="1">
           <p class="aide" id="surface-aide">La taille d’une chambre.</p>
         </div>
@@ -84,7 +89,11 @@
           <label class="choix"><input type="radio" name="etat" value="reprise"><span>Trous ou fissures à reprendre</span></label>
           <label class="choix"><input type="radio" name="etat" value="papier"><span>Papier peint à décoller</span></label>
         </fieldset>
-        <label class="choix seul"><input type="checkbox" id="plafond"><span>Peindre aussi le plafond</span></label>
+        <div class="options">
+          <label class="choix"><input type="checkbox" id="plafond"><span>Peindre aussi le plafond</span></label>
+          <div class="compte"><span id="l-portes">Portes à peindre</span><button type="button" data-pour="portes" data-pas="-1" aria-label="Une porte de moins">−</button><output id="portes" aria-labelledby="l-portes">0</output><button type="button" data-pour="portes" data-pas="1" aria-label="Une porte de plus">+</button></div>
+          <div class="compte"><span id="l-volets">Volets à repeindre</span><button type="button" data-pour="volets" data-pas="-1" aria-label="Un volet de moins">−</button><output id="volets" aria-labelledby="l-volets">0</output><button type="button" data-pour="volets" data-pas="1" aria-label="Un volet de plus">+</button></div>
+        </div>
       </form>
     </div>
     <div class="ticket">
@@ -93,8 +102,8 @@
       <ul id="t-detail"></ul>
       <a class="bouton inverse" href="#devis" id="vers-devis">Demander le prix ferme</a>
     </div>
-    <table class="tarifs">
-      <caption>Mes prix au m², fournitures et protection comprises</caption>
+    <details class="pli tarifs" open><summary><h3>Mes prix au m², fournitures et protection comprises</h3></summary>
+    <table aria-label="Prix au mètre carré">
       <tbody>
         <tr><th scope="row">Mur sain, sous-couche et deux couches</th><td>26 à 31 €</td></tr>
         <tr><th scope="row">Mur à reprendre : rebouchage, enduit, ponçage</th><td>38 à 46 €</td></tr>
@@ -106,7 +115,13 @@
         <tr><th scope="row">Façade, selon la hauteur et l’échafaudage</th><td>Après visite</td></tr>
       </tbody>
     </table>
-    <p class="note-prix">Prix TTC avec la TVA à 10 %, pour un logement de plus de deux ans. Déplacement offert dans les communes listées plus bas.</p>
+    </details>
+    <div class="note-prix">
+      <h3>Bon à savoir</h3>
+      <p>Ces prix sont TTC, avec la TVA à 10 % des logements de plus de deux ans.</p>
+      <p>Pour un petit mur seul, je facture au minimum 290 €, le temps de protéger et d’attendre le séchage.</p>
+      <p>La visite et le déplacement sont offerts dans <a href="#communes">treize communes</a>.</p>
+    </div>
   </section>
 
   <!-- Le chantier, couche par couche -->
@@ -150,9 +165,22 @@
     </article>
     <article class="t-d">
       <h3>Volets et façades</h3>
-      <p>Les volets se décapent à l’atelier, je les rapporte peints et je les repose. Les façades se font d’avril à octobre, quand le mur est sec. Près d’un monument classé, la couleur demande l’accord de la mairie : je prépare le dossier avec vous.</p>
+      <p>Les volets se décapent à l’atelier, je les rapporte peints et je les repose. Les façades se font d’avril à octobre, quand le mur est sec. Près d’un monument classé, la mairie transmet votre couleur à l’architecte des Bâtiments de France : je prépare le dossier avec vous.</p>
     </article>
-    <p class="legende">Photos d’illustration : ces chantiers ne sont pas les miens.</p>
+    <p class="legende">Photos d’illustration. Sur le site d’un vrai client, cette partie montre ses chantiers, avec la commune, la durée et le prix.</p>
+  </section>
+
+  <!-- La teinte choisie sous trois lumières : même photo, même détourage que le premier écran -->
+  <section class="lumieres" aria-labelledby="t-lumieres">
+    <div class="intro">
+      <h2 id="t-lumieres">La même teinte, trois fois dans la journée</h2>
+      <p>C’est pour ça que je pose des carrés d’essai avant de commander la peinture. Vivez avec une journée entière, puis décidez.</p>
+    </div>
+    <div class="heures">
+      <figure class="matin"><div class="vue"><i></i></div><figcaption><strong>8 h, lumière du nord</strong> Elle refroidit et paraît plus grise.</figcaption></figure>
+      <figure class="midi"><div class="vue"><i></i></div><figcaption><strong>13 h, plein jour</strong> C’est la teinte du nuancier.</figcaption></figure>
+      <figure class="soir"><div class="vue"><i></i></div><figcaption><strong>21 h, sous la lampe</strong> Elle jaunit et fonce dans les angles.</figcaption></figure>
+    </div>
   </section>
 
   <!-- Engagements, sur la teinte choisie -->
@@ -180,7 +208,7 @@
       <p>Je prends un chantier à la fois. Voici ce que j’écris sur chaque devis :</p>
       <dl>
         <div><dt>Le prix signé est le prix payé</dt><dd>Une surprise derrière le papier peint ? Je m’arrête, je vous montre, et rien n’est fait en plus sans votre accord écrit.</dd></div>
-        <div><dt>La marque et la référence</dt><dd>Le pot entamé reste chez vous, avec son étiquette, pour les retouches.</dd></div>
+        <div><dt>La marque et la référence</dt><dd>Elles sont écrites en face de chaque teinte. Le pot entamé reste chez vous, pour les retouches.</dd></div>
         <div><dt>30 % à la commande</dt><dd>Le reste à la fin, une fois que nous avons fait le tour de la pièce ensemble.</dd></div>
         <div><dt>L’assurance décennale</dt><dd>L’attestation est jointe au devis, avec le nom de l’assureur et le numéro du contrat.</dd></div>
       </dl>
@@ -190,12 +218,12 @@
   <!-- Questions -->
   <section class="questions" id="questions" aria-labelledby="t-questions">
     <h2 id="t-questions">Ce qu’on me demande avant de signer</h2>
-    <dl>
-      <div><dt>Quand pouvez-vous commencer ?</dt><dd>Comptez cinq à six semaines après la signature. Une pièce seule passe parfois plus tôt, entre deux gros chantiers.</dd></div>
-      <div><dt>Qui déplace les meubles ?</dt><dd>Vous videz les étagères et décrochez les cadres. Je pousse le reste au milieu et je le bâche.</dd></div>
-      <div><dt>Dois-je rester chez moi ?</dt><dd>Non. Il me faut l’accès, l’eau et une prise. Je vous envoie une photo du mur chaque soir.</dd></div>
-      <div><dt>Quelle peinture utilisez-vous ?</dt><dd>De l’acrylique lessivable étiquetée A+ pour l’air intérieur. Mate au plafond, veloutée dans une chambre, satinée dans une cuisine.</dd></div>
-    </dl>
+    <div class="plis">
+      <details class="pli" open><summary><h3>Quand pouvez-vous commencer ?</h3></summary><p>Comptez cinq à six semaines après la signature. Une pièce seule passe parfois plus tôt, entre deux gros chantiers.</p></details>
+      <details class="pli" open><summary><h3>Qui déplace les meubles ?</h3></summary><p>Vous videz les étagères et décrochez les cadres. Je pousse le reste au milieu et je le bâche.</p></details>
+      <details class="pli" open><summary><h3>Dois-je rester chez moi ?</h3></summary><p>Non. Il me faut l’accès, l’eau et une prise. Je vous envoie une photo du mur chaque soir.</p></details>
+      <details class="pli" open><summary><h3>Quelle peinture utilisez-vous ?</h3></summary><p>De l’acrylique lessivable étiquetée A+ pour l’air intérieur. Mate au plafond, veloutée dans une chambre, satinée dans une cuisine.</p></details>
+    </div>
   </section>
 
   <!-- Communes : positions calculées d'après les coordonnées de chaque mairie, à vol d'oiseau -->
@@ -206,7 +234,7 @@
       <p>Castres, Saïx, Navès, Viviers-lès-Montagnes, Labruguière, Roquecourbe, Soual, Vielmur-sur-Agout, Lautrec, Aussillon, Mazamet, Puylaurens et Réalmont.</p>
       <p>Votre commune n’y est pas ? Appelez quand même : pour plusieurs pièces, je vais plus loin.</p>
     </div>
-    <svg class="carte" viewBox="6 14 664 636" role="img" aria-label="Carte des 13 communes autour de Castres, avec des repères à 10 et 20 kilomètres"><circle class="zone" cx="352" cy="332" r="310"/><circle class="zone" cx="352" cy="332" r="155"/><text class="km" x="464" y="213">10 km</text><text class="km" x="528" y="106">20 km</text><circle cx="352" cy="332" r="11"/><text x="370" y="338" text-anchor="start" class="grand">Castres</text><circle cx="277" cy="372" r="6"/><text x="264" y="378" text-anchor="end">Saïx</text><circle cx="381" cy="449" r="6"/><text x="394" y="455" text-anchor="start">Labruguière</text><circle cx="416" cy="232" r="6"/><text x="429" y="238" text-anchor="start">Roquecourbe</text><circle cx="197" cy="418" r="6"/><text x="184" y="424" text-anchor="end">Soual</text><circle cx="275" cy="420" r="6"/><text x="275" y="447" text-anchor="middle">Viviers-lès-Montagnes</text><circle cx="326" cy="401" r="6"/><text x="339" y="407" text-anchor="start">Navès</text><circle cx="226" cy="160" r="6"/><text x="213" y="166" text-anchor="end">Lautrec</text><circle cx="165" cy="304" r="6"/><text x="165" y="290" text-anchor="middle">Vielmur-sur-Agout</text><circle cx="518" cy="528" r="6"/><text x="518" y="555" text-anchor="middle">Mazamet</text><circle cx="489" cy="516" r="6"/><text x="476" y="522" text-anchor="end">Aussillon</text><circle cx="67" cy="392" r="6"/><text x="67" y="419" text-anchor="middle">Puylaurens</text><circle cx="291" cy="36" r="6"/><text x="304" y="42" text-anchor="start">Réalmont</text></svg>
+    <svg class="carte" viewBox="6 14 664 636" role="img" aria-label="Carte des 13 communes autour de Castres, avec des repères à 10 et 20 kilomètres"><circle class="zone" cx="352" cy="332" r="310"/><circle class="zone" cx="352" cy="332" r="155"/><text class="km" x="464" y="213">10 km</text><text class="km" x="528" y="106">20 km</text><circle cx="352" cy="332" r="11"/><text x="370" y="338" text-anchor="start" class="grand">Castres</text><circle cx="277" cy="372" r="6"/><text x="264" y="378" text-anchor="end">Saïx</text><circle cx="381" cy="449" r="6"/><text x="394" y="455" text-anchor="start">Labruguière</text><circle cx="416" cy="232" r="6"/><text x="429" y="238" text-anchor="start">Roquecourbe</text><circle cx="197" cy="418" r="6"/><text x="184" y="424" text-anchor="end">Soual</text><circle cx="275" cy="420" r="6"/><text x="258" y="466" text-anchor="middle">Viviers-lès-Montagnes</text><circle cx="326" cy="401" r="6"/><text x="339" y="407" text-anchor="start">Navès</text><circle cx="226" cy="160" r="6"/><text x="213" y="166" text-anchor="end">Lautrec</text><circle cx="165" cy="304" r="6"/><text x="165" y="290" text-anchor="middle">Vielmur-sur-Agout</text><circle cx="518" cy="528" r="6"/><text x="518" y="555" text-anchor="middle">Mazamet</text><circle cx="489" cy="516" r="6"/><text x="476" y="522" text-anchor="end">Aussillon</text><circle cx="67" cy="392" r="6"/><text x="44" y="376" text-anchor="start">Puylaurens</text><circle cx="291" cy="36" r="6"/><text x="304" y="42" text-anchor="start">Réalmont</text></svg>
   </section>
 
   <!-- Devis -->
@@ -225,7 +253,7 @@
         <p class="champ"><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required><span class="erreur" id="e-telephone"></span></p>
       </div>
       <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required><span class="erreur" id="e-commune"></span></p>
-      <p class="champ"><label for="projet">Votre projet</label><textarea id="projet" name="projet" rows="4" required></textarea><span class="erreur" id="e-projet"></span></p>
+      <p class="champ"><label for="projet">Votre projet</label><textarea id="projet" name="projet" rows="4" placeholder="Par exemple : six volets en bois à repeindre, ou une chambre de 12 m² avec du papier peint" required></textarea><span class="erreur" id="e-projet"></span></p>
       <p class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <button class="bouton" type="submit">Demander ma visite gratuite</button>
       <p class="rgpd">Vos réponses servent uniquement à vous rappeler. <a href="mentions-legales.html">Vos droits et vos données</a></p>
