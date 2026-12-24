@@ -91,7 +91,8 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .choix{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
 .choix input{width:22px;height:22px;margin:0;accent-color:var(--encre);flex:none}
 .duo{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
-.duo legend{grid-column:1/-1}
+.duo legend,.duo .large{grid-column:1/-1}
+[hidden]{display:none!important}
 .options{margin-top:14px;padding-top:8px;border-top:1px solid var(--trait)}
 .compte{display:flex;align-items:center;min-height:50px}
 .compte span{margin-right:auto}
@@ -105,7 +106,8 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .ticket-piece{font-weight:700}
 .ticket-prix{font:850 clamp(3.2rem,2rem + 5vw,6rem)/.9 var(--titre);letter-spacing:-.015em;margin:14px 0 22px}
 .ticket ul{list-style:none;width:100%;margin-bottom:28px}
-.ticket li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--sur) 40%,transparent)}
+.ticket li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--sur) 40%,transparent)}
+.ticket b{white-space:nowrap}
 .ticket .bouton{margin-top:auto}
 .ticket :focus-visible{outline-color:var(--sur);box-shadow:none}
 /* Blocs repliables */
@@ -117,6 +119,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .tarifs table{width:100%;border-collapse:collapse}
 .tarifs th,.tarifs td{text-align:left;font-weight:400;padding:13px 0;border-top:1px solid var(--trait);vertical-align:baseline}
 .tarifs td{text-align:right;font-weight:700;white-space:nowrap;padding-left:20px}
+.cote{display:flex;flex-direction:column;gap:32px}
 .note-prix p{margin-top:10px;max-width:34em}
 
 /* Chantier : quatre états du même mur */
@@ -138,7 +141,16 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .travaux article>div:not(.rouleau){margin-top:18px;max-width:34em}
 .travaux article p{margin-top:8px}
 .travaux img{width:100%;object-fit:cover}
-.t-a img{aspect-ratio:4/3;object-position:70% 62%}
+.compare{position:relative;margin-top:0!important;max-width:none!important;aspect-ratio:1/1;overflow:hidden}
+.travaux .compare img{position:absolute;inset:0;height:100%;object-position:50% 45%}
+.compare .avant{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compare::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff}
+.compare::after{content:"";position:absolute;z-index:1;top:50%;left:var(--x);width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b2125' stroke-width='2.4'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 1px 6px rgb(0 0 0/.35)}
+.compare:focus-within::after{outline:3px solid var(--encre);outline-offset:3px}
+.compare input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.etiq{position:absolute;bottom:14px;padding:4px 12px;background:#fff;font-weight:700;font-size:1rem}
+.etiq.g{left:14px}.etiq.d{right:14px}
+.fiche{color:var(--gris);font-size:1rem}.fiche strong{color:var(--encre)}
 .travaux .legende{margin-top:-20px}
 /* Le rouleau porte aussi la teinte choisie */
 .rouleau{position:relative;isolation:isolate}
@@ -157,7 +169,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .vue i{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/mur-900.webp) var(--place)/var(--taille) no-repeat;mask:url(../img/mur-900.webp) var(--place)/var(--taille) no-repeat;transition:background-color .5s}
 .vue::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply}
 .matin .vue::after{background:linear-gradient(100deg,#d3deea,#a9b9ca)}
-.soir .vue::after{background:radial-gradient(circle at 66% 62%,#ffe9c2 0,#f3c581 26%,#a8763f 62%,#5e4026 100%)}
+.soir .vue::after{background:radial-gradient(circle at 66% 62%,#fff3dc 0,#f3d8b0 30%,#b99a78 66%,#7d6652 100%)}
 .heures figcaption{padding:16px clamp(10px,2.4vw,28px) 24px;font-size:1rem;line-height:1.4}
 .heures strong{display:block;font:750 clamp(1.25rem,1rem + 1.1vw,1.9rem)/1.05 var(--titre);margin-bottom:6px}
 
@@ -190,7 +202,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .communes p{margin-top:16px;max-width:32em}
 .carte{width:100%;height:auto;max-width:680px;overflow:visible}
 .carte circle{fill:var(--encre)}
-.carte .zone{fill:var(--teinte);fill-opacity:.2;transition:fill .5s}
+.carte .zone{stroke:#aab3b7;stroke-width:2;fill:var(--teinte);fill-opacity:.2;transition:fill .5s}
 .carte text{font:650 30px var(--titre);fill:var(--encre)}
 .carte .grand{font-size:40px;font-weight:850}
 .carte .km{font-size:29px;font-weight:500}
@@ -226,7 +238,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .simple h2{font-size:2rem;margin-top:36px}
 .simple p{margin-top:12px}
 
-@media (max-width:959px){.tete{gap:14px}.ticket-piece,.ticket-prix{display:none}.ticket li:first-child{border-top:0}.prix{row-gap:28px}.travaux{gap:40px}}
+@media (max-width:959px){.tete{gap:14px}.prix{row-gap:28px}.travaux{gap:34px}.travaux img{max-height:52vw}.travaux .compare img{max-height:none}}
 @media (max-width:420px){.tete{gap:10px}.tel{font-size:1rem}}
 @media (max-width:349px){.tel{display:none}}
 @media (min-width:640px){
@@ -249,10 +261,9 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .prix{grid-template-columns:1fr 1fr;gap:56px 72px}
  .prix{grid-template-columns:repeat(12,1fr);column-gap:32px}
  .prix-calcul{grid-column:1/7}
- .ticket{grid-column:7/-1}
+ .cote{grid-column:7/-1;justify-content:space-between}
  .avis-peintre{min-height:4.65em}
- .tarifs{grid-column:1/9}
- .note-prix{grid-column:9/-1}
+ .tarifs{grid-column:1/-1}
  .couches{grid-template-columns:repeat(4,1fr)}
  .couches li{min-height:400px;padding:176px 28px 32px;position:relative}
  .c-enduit::before{display:block!important;position:absolute;inset:0 0 auto;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Cpath d='M232 0l-9 20 12 17-15 23 9 18-13 22 6 16-9 18' stroke='%23989186' stroke-width='1.5'/%3E%3Cpath d='M226 30l7 9-13 21 9 18-11 18' stroke='%23f3f0ea' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M98 104l34-7' stroke='%23f3f0ea' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 50% 0/360px 160px no-repeat}
@@ -261,7 +272,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .travaux{grid-template-columns:repeat(12,1fr);gap:72px 32px;align-items:start}
  .travaux h2{grid-column:6/-1;align-self:end}
  .t-a{grid-column:1/6;grid-row:1/4;height:100%;display:flex;flex-direction:column}
- .t-a img{aspect-ratio:auto;flex:1;min-height:0;object-position:70% 50%}
+ .compare{aspect-ratio:auto;flex:1;min-height:560px}
  .t-b{grid-column:6/-1}
  .t-c{grid-column:6/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
  .t-d{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:32px}

@@ -38,6 +38,8 @@
     afficher();
     estimer();
   }
+  // Fin du passage : plus rien de l'ancienne couleur, même au bord
+  dessus.addEventListener('animationend', () => { dessous.style.background = teinte.hex; });
   $('#pots').addEventListener('change', (e) => peindre(TEINTES[+e.target.value]));
 
   // --- Estimation : mêmes prix que le tableau
@@ -59,34 +61,48 @@
   function estimer() {
     const s = +$('#surface').value;
     const etat = document.querySelector('[name=etat]:checked').value;
-    const seul = document.querySelector('[name=etendue]:checked').value === 'mur';
+    const etendue = document.querySelector('[name=etendue]:checked').value;
+    const seul = etendue === 'mur', sans = etendue === 'sans';
     const e = ETATS[etat], plafond = $('#plafond').checked;
+    $('#bloc-etat').hidden = sans;
+    $('#bloc-surface').hidden = sans && !plafond;
     // Pièce carrée, 2,50 m sous plafond. Pour toute la pièce, 15 % de portes et fenêtres en moins
     const cote = Math.sqrt(s) * 2.5;
-    const murs = Math.round(seul ? cote : cote * 4 * 0.85);
-    const plus = nombre.portes * UNITE.portes + nombre.volets * UNITE.volets;
-    const total = (m, p) => Math.max(MINIMUM, murs * m + (plafond ? s * p : 0) + plus);
-    const min = total(e.min, PLAFOND.min), max = total(e.max, PLAFOND.max);
-    const montant = euros(min) === euros(max) ? `${euros(min)} €` : `${euros(min)} à ${euros(max)} €`;
-    const quoi = seul ? `Un mur, pièce de ${s} m²` : `Pièce de ${s} m²`;
+    const murs = sans ? 0 : Math.round(seul ? cote : cote * 4 * 0.85);
+    // Une ligne par poste : libellé, prix bas, prix haut
+    const postes = [];
+    if (murs) postes.push([`Environ ${murs} m² de ${seul ? 'mur' : 'murs'}. ${e.texte}`, murs * e.min, murs * e.max]);
+    if (plafond) postes.push([`Plafond de ${s} m²`, s * PLAFOND.min, s * PLAFOND.max]);
+    for (const [n, mot] of [['portes', 'porte'], ['volets', 'volet']])
+      if (nombre[n]) postes.push([`${pluriel(nombre[n], mot)}${n === 'portes' ? ', avec le cadre' : nombre[n] > 1 ? ', décapés et repeints' : ', décapé et repeint'}`, nombre[n] * UNITE[n], nombre[n] * UNITE[n]]);
+    const ecart = (a, b) => euros(a) === euros(b) ? `${euros(a)} €` : `${euros(a)} à ${euros(b)} €`;
+    // Le total additionne les montants arrondis affichés, il tombe donc toujours juste
+    const rond = (n) => Math.round(n / 10) * 10;
+    const bas = postes.reduce((t, p) => t + rond(p[1]), 0), haut = postes.reduce((t, p) => t + rond(p[2]), 0);
+    const vide = !postes.length;
+    const montant = vide ? 'À vous de choisir' : ecart(Math.max(MINIMUM, bas), Math.max(MINIMUM, haut));
+    const quoi = sans ? (plafond ? `Plafond de ${s} m²` : 'Portes et volets') : seul ? `Un mur, pièce de ${s} m²` : `Pièce de ${s} m²`;
     $('#surface-lue').textContent = `${s} m²`;
     $('#surface-aide').textContent = s < 9 ? 'La taille d’un bureau ou d’une salle de bains.' : s < 17 ? 'La taille d’une chambre.' : s < 32 ? 'La taille d’un salon.' : 'La taille d’une grande pièce de vie.';
-    $('#t-piece').textContent = `${quoi}, en ${teinte.nom}`;
+    $('#t-piece').textContent = sans ? 'Sans les murs' : `${quoi}, en ${teinte.nom}`;
     $('#t-montant').textContent = montant;
-    const lignes = [`Environ ${murs} m² de ${seul ? 'mur' : 'murs'}`, e.texte, plafond ? `Plafond de ${s} m² compris` : 'Plafond non compris'];
-    if (nombre.portes) lignes.push(`${pluriel(nombre.portes, 'porte')}, avec le cadre`);
-    if (nombre.volets) lignes.push(`${pluriel(nombre.volets, 'volet')}, ${nombre.volets > 1 ? 'décapés et repeints' : 'décapé et repeint'}`);
-    lignes.push('Peinture, protection et nettoyage compris');
-    $('#t-detail').innerHTML = lignes.map((x) => `<li>${x}</li>`).join('');
-    $('#d-piece').textContent = seul ? 'Un seul mur' : `${s} m²${plafond ? ' + plafond' : ''}`;
-    $('#d-montant').textContent = montant;
+    const lignes = postes.map((p) => `<li><span>${p[0]}</span><b>${ecart(p[1], p[2])}</b></li>`);
+    if (vide) lignes.push('<li>Cochez le plafond, ou ajoutez une porte ou un volet.</li>');
+    else {
+      if (bas < MINIMUM) lignes.push(`<li><span>Minimum pour un petit chantier</span><b>${MINIMUM} €</b></li>`);
+      lignes.push('<li>Peinture, protection et nettoyage compris</li>');
+    }
+    $('#t-detail').innerHTML = lignes.join('');
+    $('#d-piece').textContent = sans ? 'Sans les murs' : seul ? 'Un seul mur' : `${s} m²${plafond ? ' + plafond' : ''}`;
+    $('#d-montant').textContent = vide ? '…' : montant;
     // Lecteur d'écran : une seule annonce, une fois le réglage terminé
     clearTimeout(minuteur);
     minuteur = setTimeout(() => { $('#annonce').textContent = `Estimation : ${montant}`; }, 700);
     // Texte du devis : prêt, mais posé seulement si le visiteur s'est servi de l'estimation
     const etats = { bon: 'murs sains', reprise: 'murs à reprendre', papier: 'papier peint à décoller' };
-    const extras = [plafond && 'plafond', nombre.portes && pluriel(nombre.portes, 'porte'), nombre.volets && pluriel(nombre.volets, 'volet')].filter(Boolean);
-    const texte = `${quoi}, ${etats[etat]}${extras.length ? `, avec ${extras.join(', ')}` : ''}. Teinte envisagée : ${teinte.nom}. Estimation du site : ${montant}.`;
+    const extras = [plafond && !sans && 'plafond', nombre.portes && pluriel(nombre.portes, 'porte'), nombre.volets && pluriel(nombre.volets, 'volet')].filter(Boolean);
+    const objet = sans ? [plafond && quoi, ...extras].filter(Boolean).join(', ') : `${quoi}, ${etats[etat]}${extras.length ? `, avec ${extras.join(', ')}` : ''}`;
+    const texte = vide ? '' : `${objet[0].toUpperCase()}${objet.slice(1)}. Teinte envisagée : ${teinte.nom}. Estimation du site : ${montant}.`;
     if (utilise && (projet.value === '' || projet.value === auto)) projet.value = texte;
     auto = texte;
   }
@@ -142,7 +158,10 @@
 
   // --- Sur mobile, les tarifs et les questions arrivent repliés. Sur ordinateur, tout reste ouvert
   const large = matchMedia('(min-width: 960px)');
-  const plier = () => document.querySelectorAll('.pli').forEach((d) => { d.open = large.matches; });
+  const plier = () => document.querySelectorAll('.pli').forEach((d) => {
+    d.open = large.matches;
+    d.firstElementChild.tabIndex = large.matches ? -1 : 0;   // rien à replier sur ordinateur
+  });
   plier();
   large.addEventListener('change', plier);
 
@@ -152,9 +171,19 @@
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  // --- Barre mobile : elle s'efface devant le formulaire
+  // --- Avant / après
+  $('#glisse').addEventListener('input', (e) => e.target.parentElement.style.setProperty('--x', e.target.value + '%'));
+
+  // --- Barre mobile : absente quand les boutons du haut ou le formulaire sont déjà à l'écran
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([x]) => $('#barre').classList.toggle('cachee', x.isIntersecting)).observe($('#devis'));
+    const barre = $('#barre'), vus = new Set();
+    const oeil = new IntersectionObserver((liste) => {
+      liste.forEach((x) => vus[x.isIntersecting ? 'add' : 'delete'](x.target));
+      barre.classList.toggle('cachee', vus.size > 0);
+    });
+    barre.classList.add('cachee');
+    oeil.observe($('.actions'));
+    oeil.observe($('#devis'));
   }
 
   afficher();

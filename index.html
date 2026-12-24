@@ -77,30 +77,39 @@
           <legend>Que voulez-vous peindre ?</legend>
           <label class="choix"><input type="radio" name="etendue" value="piece" checked><span>Toute la pièce</span></label>
           <label class="choix"><input type="radio" name="etendue" value="mur"><span>Un seul mur</span></label>
+          <label class="choix large"><input type="radio" name="etendue" value="sans"><span>Pas les murs : plafond, portes ou volets</span></label>
         </fieldset>
-        <div class="champ">
+        <div class="champ" id="bloc-surface">
           <label for="surface">Surface au sol de la pièce : <output id="surface-lue" for="surface">12 m²</output></label>
           <input type="range" id="surface" min="6" max="50" value="12" step="1">
           <p class="aide" id="surface-aide">La taille d’une chambre.</p>
         </div>
-        <fieldset class="champ">
+        <fieldset class="champ" id="bloc-etat">
           <legend>Dans quel état sont les murs ?</legend>
           <label class="choix"><input type="radio" name="etat" value="bon" checked><span>Sains, juste défraîchis</span></label>
           <label class="choix"><input type="radio" name="etat" value="reprise"><span>Trous ou fissures à reprendre</span></label>
           <label class="choix"><input type="radio" name="etat" value="papier"><span>Papier peint à décoller</span></label>
         </fieldset>
         <div class="options">
-          <label class="choix"><input type="checkbox" id="plafond"><span>Peindre aussi le plafond</span></label>
+          <label class="choix"><input type="checkbox" id="plafond"><span>Peindre le plafond</span></label>
           <div class="compte"><span id="l-portes">Portes à peindre</span><button type="button" data-pour="portes" data-pas="-1" aria-label="Une porte de moins">−</button><output id="portes" aria-labelledby="l-portes">0</output><button type="button" data-pour="portes" data-pas="1" aria-label="Une porte de plus">+</button></div>
           <div class="compte"><span id="l-volets">Volets à repeindre</span><button type="button" data-pour="volets" data-pas="-1" aria-label="Un volet de moins">−</button><output id="volets" aria-labelledby="l-volets">0</output><button type="button" data-pour="volets" data-pas="1" aria-label="Un volet de plus">+</button></div>
         </div>
       </form>
     </div>
+    <div class="cote">
     <div class="ticket">
       <p class="ticket-piece" id="t-piece"></p>
       <p class="ticket-prix" id="t-montant"></p>
       <ul id="t-detail"></ul>
       <a class="bouton inverse" href="#devis" id="vers-devis">Demander le prix ferme</a>
+    </div>
+    <div class="note-prix">
+      <h3>Bon à savoir</h3>
+      <p>Ces prix sont TTC, avec la TVA à 10 % des logements de plus de deux ans.</p>
+      <p>Pour un petit chantier, je facture au minimum 290 €, le temps de protéger et d’attendre le séchage.</p>
+      <p>La visite et le déplacement sont offerts dans <a href="#communes">treize communes</a>.</p>
+    </div>
     </div>
     <details class="pli tarifs" open><summary><h3>Mes prix au m², fournitures et protection comprises</h3></summary>
     <table aria-label="Prix au mètre carré">
@@ -116,12 +125,6 @@
       </tbody>
     </table>
     </details>
-    <div class="note-prix">
-      <h3>Bon à savoir</h3>
-      <p>Ces prix sont TTC, avec la TVA à 10 % des logements de plus de deux ans.</p>
-      <p>Pour un petit mur seul, je facture au minimum 290 €, le temps de protéger et d’attendre le séchage.</p>
-      <p>La visite et le déplacement sont offerts dans <a href="#communes">treize communes</a>.</p>
-    </div>
   </section>
 
   <!-- Le chantier, couche par couche -->
@@ -143,14 +146,20 @@
   <section class="travaux" id="travaux" aria-labelledby="t-travaux">
     <h2 id="t-travaux">Ce que je peins</h2>
     <article class="t-a">
-      <img src="img/chambre-ocre.webp" width="900" height="1161" loading="lazy" alt="Chambre avec un mur ocre brun derrière la tête de lit et des murs blancs autour">
+      <div class="compare" style="--x:50%">
+        <img src="img/chantier-apres.webp" width="640" height="960" loading="lazy" alt="Après : le mur derrière le lit est peint en ocre brun">
+        <img class="avant" src="img/chantier-avant.webp" width="640" height="960" loading="lazy" alt="Avant : le même mur, blanc, avec des reprises d’enduit">
+        <span class="etiq g" aria-hidden="true">Avant</span><span class="etiq d" aria-hidden="true">Après</span>
+        <input type="range" id="glisse" min="0" max="100" value="50" aria-label="Glisser entre avant et après">
+      </div>
       <div>
         <h3>Un seul mur de couleur</h3>
-        <p>Souvent, un mur suffit à changer la pièce. Je trace la ligne du plafond au pinceau, à main levée : en haut d’un mur, l’adhésif laisse des bavures dès que l’enduit a du grain.</p>
+        <p>Souvent, un mur suffit à changer la pièce. Je trace la ligne du plafond au pinceau, à main levée : l’adhésif laisse des bavures dès que l’enduit a du grain.</p>
+        <p class="fiche"><strong>Chambre à Saïx, mur de 11 m² à reprendre, deux jours, 460 €.</strong> Exemple de fiche chantier : l’avant est une image simulée.</p>
       </div>
     </article>
     <article class="t-b">
-      <div class="rouleau"><img src="img/rouleau.webp" width="900" height="578" loading="lazy" alt="Un rouleau étale la teinte choisie sur un mur blanc"><div class="passe" aria-hidden="true"></div></div>
+      <div class="rouleau"><img src="img/rouleau.webp" width="1400" height="899" loading="lazy" alt="Un rouleau étale la teinte choisie sur un mur blanc"><div class="passe" aria-hidden="true"></div></div>
       <div>
         <h3>Murs et plafonds</h3>
         <p>Une chambre, une cage d’escalier ou tout un étage. Je croise les passes et je travaille sans m’arrêter au milieu d’un mur, c’est ce qui évite les traces à contre-jour.</p>
@@ -167,7 +176,7 @@
       <h3>Volets et façades</h3>
       <p>Les volets se décapent à l’atelier, je les rapporte peints et je les repose. Les façades se font d’avril à octobre, quand le mur est sec. Près d’un monument classé, la mairie transmet votre couleur à l’architecte des Bâtiments de France : je prépare le dossier avec vous.</p>
     </article>
-    <p class="legende">Photos d’illustration. Sur le site d’un vrai client, cette partie montre ses chantiers, avec la commune, la durée et le prix.</p>
+    <p class="legende">Photos d’illustration. Sur le site d’un vrai client, cette partie montre ses propres chantiers et ses avis Google.</p>
   </section>
 
   <!-- La teinte choisie sous trois lumières : même photo, même détourage que le premier écran -->
@@ -253,7 +262,7 @@
         <p class="champ"><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required><span class="erreur" id="e-telephone"></span></p>
       </div>
       <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required><span class="erreur" id="e-commune"></span></p>
-      <p class="champ"><label for="projet">Votre projet</label><textarea id="projet" name="projet" rows="4" placeholder="Par exemple : six volets en bois à repeindre, ou une chambre de 12 m² avec du papier peint" required></textarea><span class="erreur" id="e-projet"></span></p>
+      <p class="champ"><label for="projet">Votre projet</label><span class="aide">Par exemple : six volets en bois, ou une chambre de 12 m² avec du papier peint.</span><textarea id="projet" name="projet" rows="4" required></textarea><span class="erreur" id="e-projet"></span></p>
       <p class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <button class="bouton" type="submit">Demander ma visite gratuite</button>
       <p class="rgpd">Vos réponses servent uniquement à vous rappeler. <a href="mentions-legales.html">Vos droits et vos données</a></p>
@@ -263,8 +272,8 @@
 </main>
 
 <footer class="pied">
-  <p><strong>Camille Dubois</strong>, peintre en bâtiment, 81100 Castres</p>
-  <p>Site de démonstration : Camille Dubois, son parcours, ses prix et ses coordonnées sont fictifs. Sur le site d’un vrai client, son SIRET et son assureur s’affichent ici. Conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>.</p>
+  <p><strong>Camille Dubois</strong>, peintre en bâtiment, 81100 Castres<br>SIRET : 000 000 000 00000 (exemple)<br>Décennale : assureur et n° de contrat (exemple)</p>
+  <p>Site de démonstration : Camille Dubois, son parcours, ses prix et ses coordonnées sont fictifs. Conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>.</p>
   <p><a href="mentions-legales.html">Mentions légales</a></p>
 </footer>
 
