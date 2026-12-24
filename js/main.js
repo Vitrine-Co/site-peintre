@@ -21,6 +21,7 @@
 
   function afficher() {
     $('#nom-teinte').textContent = teinte.nom;
+    $('#p-teinte').textContent = teinte.nom;
     $('#conseil').innerHTML = `<strong>${teinte.nom}</strong> : ${teinte.conseil}`;
   }
   function peindre(t) {
@@ -32,6 +33,8 @@
     dessus.classList.add('roule');
     racine.setProperty('--teinte', t.hex);
     racine.setProperty('--sur', t.sur);
+    // Sous un lien, une teinte claire ne se verrait pas sur le blanc
+    racine.setProperty('--trait-lien', t.sur === '#ffffff' ? t.hex : '#1b2125');
     afficher();
     estimer();
   }
@@ -63,7 +66,7 @@
     $('#t-montant').textContent = `${euros(min)} à ${euros(max)} €`;
     $('#t-detail').innerHTML = [`Environ ${murs} m² de murs`, e.texte, plafond ? `Plafond de ${s} m² compris` : 'Plafond non compris', 'Peinture, protection et nettoyage compris']
       .map((x) => `<li>${x}</li>`).join('');
-    $('#d-piece').textContent = `${s} m²${plafond ? ' avec plafond' : ''}`;
+    $('#d-piece').textContent = `${s} m²${plafond ? ' + plafond' : ''}`;
     $('#d-montant').textContent = $('#t-montant').textContent;
     // Lecteur d'écran : une seule annonce, une fois le réglage terminé
     clearTimeout(minuteur);
@@ -80,7 +83,7 @@
   // --- Formulaire
   const form = $('#form-devis'), retour = $('#retour');
   const MESSAGES = { nom: 'Indiquez votre nom.', telephone: 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.', commune: 'Indiquez votre commune.', projet: 'Décrivez votre projet en quelques mots.' };
-  const valide = (c) => c.id === 'telephone' ? /^(\+33|0)[1-9]\d{8}$/.test(c.value.replace(/[\s.\-]/g, '')) : c.value.trim() !== '';
+  const valide = (c) => c.id === 'telephone' ? /^(\+33|0)[1-9]\d{8}$/.test(c.value.replace(/\(0\)|[\s.\-]/g, '')) : c.value.trim() !== '';
   function controler(c) {
     const ok = valide(c), err = $('#e-' + c.id);
     err.textContent = ok ? '' : MESSAGES[c.id];
