@@ -127,8 +127,9 @@
   function controler(c) {
     const ok = valide(c), err = $('#e-' + c.id);
     err.textContent = ok ? '' : MESSAGES[c.id];
-    if (ok) { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); }
-    else { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', err.id); }
+    const aide = c.dataset.aide || '';
+    if (ok) { c.removeAttribute('aria-invalid'); aide ? c.setAttribute('aria-describedby', aide) : c.removeAttribute('aria-describedby'); }
+    else { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', `${err.id} ${aide}`.trim()); }
     return ok;
   }
   const montrer = () => retour.scrollIntoView({ block: 'center' });

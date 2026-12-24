@@ -116,9 +116,8 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .pli summary::after{content:"+";font:700 1.8rem/1 "Sofia",sans-serif}
 .pli[open] summary::after{content:"−"}
 .pli summary h3{font-size:1.7rem;padding:12px 0}
-.tarifs table{width:100%;border-collapse:collapse}
-.tarifs th,.tarifs td{text-align:left;font-weight:400;padding:13px 0;border-top:1px solid var(--trait);vertical-align:baseline}
-.tarifs td{text-align:right;font-weight:700;white-space:nowrap;padding-left:20px}
+.tarifs dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-top:1px solid var(--trait);break-inside:avoid}
+.tarifs dd{font-weight:700;white-space:nowrap}
 .cote{display:flex;flex-direction:column;gap:32px}
 .note-prix p{margin-top:10px;max-width:34em}
 
@@ -157,6 +156,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .passe{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/rouleau-peinture.webp) 0 0/100% 100%;mask:url(../img/rouleau-peinture.webp) 0 0/100% 100%;transition:background-color .5s}
 .t-d{border-top:1px solid var(--trait);padding-top:24px}
 .t-d p{max-width:44em}
+.t-avis{border:2px dashed #7c878d;padding:20px 24px}
 .legende{color:var(--gris);font-size:1rem}
 
 /* Trois lumières */
@@ -168,6 +168,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .vue{--taille:auto 112%;--place:74% 100%;position:relative;isolation:isolate;height:clamp(230px,38vw,560px);background:url(../img/piece-900.webp) var(--place)/var(--taille) no-repeat}
 .vue i{position:absolute;inset:0;background:var(--teinte);mix-blend-mode:multiply;-webkit-mask:url(../img/mur-900.webp) var(--place)/var(--taille) no-repeat;mask:url(../img/mur-900.webp) var(--place)/var(--taille) no-repeat;transition:background-color .5s}
 .vue::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply}
+.matin .vue::before{content:"";position:absolute;z-index:1;inset:0;background:#808a94;mix-blend-mode:saturation;opacity:.5}
 .matin .vue::after{background:linear-gradient(100deg,#d3deea,#a9b9ca)}
 .soir .vue::after{background:radial-gradient(circle at 66% 62%,#fff3dc 0,#f3d8b0 30%,#b99a78 66%,#7d6652 100%)}
 .heures figcaption{padding:16px clamp(10px,2.4vw,28px) 24px;font-size:1rem;line-height:1.4}
@@ -188,8 +189,13 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .questions .pli p{max-width:32em;padding-bottom:18px}
 
 /* Devis type : une feuille posée sur le mur */
-.papier{margin:36px 0 0;background:#fff;color:var(--encre);padding:clamp(20px,3vw,34px);max-width:560px}
-.papier figcaption{font:750 1.6rem/1.1 var(--titre);padding-bottom:14px}
+.papier{margin:0;background:#fff;color:var(--encre);padding:clamp(20px,3vw,34px);}
+.papier summary{border:0;min-height:0}
+.papier summary h3{font-size:1.6rem;padding:0 0 4px}
+.papier table{margin-top:10px}
+.main{margin:28px 0 24px}
+.main img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 60%}
+.main figcaption{font-size:1rem;margin-top:8px}
 .papier table{width:100%;border-collapse:collapse}
 .papier th,.papier td{font-weight:400;text-align:left;padding:9px 0;border-top:1px solid var(--trait);vertical-align:baseline;font-size:1.05rem}
 .papier td{text-align:right;white-space:nowrap;padding-left:16px}
@@ -216,6 +222,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .devis textarea{resize:vertical}
 .devis [aria-invalid=true]{border:2px solid #b3261e}
 .erreur:not(:empty){margin-top:8px}
+.champ .aide{display:block}
 .erreur{display:block;color:#a3211a;font-weight:600;font-size:1rem}
 .piege{position:absolute;left:-9999px}
 .rgpd{font-size:1rem;color:var(--gris);margin-top:16px}
@@ -238,7 +245,7 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
 .simple h2{font-size:2rem;margin-top:36px}
 .simple p{margin-top:12px}
 
-@media (max-width:959px){.tete{gap:14px}.prix{row-gap:28px}.travaux{gap:34px}.travaux img{max-height:52vw}.travaux .compare img{max-height:none}}
+@media (max-width:959px){.tete{gap:14px}.prix{row-gap:28px}:root{scroll-padding-bottom:92px}section{padding-block:44px}.lumieres{padding-block:0}#calcul :is(input,button){scroll-margin-top:72px}.heures strong span{display:none}.heures strong{font-size:1.7rem}.papier:not([open]) summary h3{padding:0}.travaux{gap:34px}.travaux img{max-height:52vw}.travaux .compare img{max-height:none}}
 @media (max-width:420px){.tete{gap:10px}.tel{font-size:1rem}}
 @media (max-width:349px){.tel{display:none}}
 @media (min-width:640px){
@@ -261,9 +268,10 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .prix{grid-template-columns:1fr 1fr;gap:56px 72px}
  .prix{grid-template-columns:repeat(12,1fr);column-gap:32px}
  .prix-calcul{grid-column:1/7}
- .cote{grid-column:7/-1;justify-content:space-between}
+ .cote{grid-column:7/-1}
  .avis-peintre{min-height:4.65em}
  .tarifs{grid-column:1/-1}
+ .tarifs dl{columns:2;column-gap:64px}
  .couches{grid-template-columns:repeat(4,1fr)}
  .couches li{min-height:400px;padding:176px 28px 32px;position:relative}
  .c-enduit::before{display:block!important;position:absolute;inset:0 0 auto;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160'%3E%3Cg fill='none' stroke-linejoin='round'%3E%3Cpath d='M232 0l-9 20 12 17-15 23 9 18-13 22 6 16-9 18' stroke='%23989186' stroke-width='1.5'/%3E%3Cpath d='M226 30l7 9-13 21 9 18-11 18' stroke='%23f3f0ea' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M98 104l34-7' stroke='%23f3f0ea' stroke-width='22' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 50% 0/360px 160px no-repeat}
@@ -276,6 +284,8 @@ input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--encre
  .t-b{grid-column:6/-1}
  .t-c{grid-column:6/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
  .t-d{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:32px}
+ .t-avis{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center}
+ .t-avis p{margin:0!important}
  .legende{grid-column:1/-1}
  .parole{grid-template-columns:1fr 1fr;gap:72px}
  .plis{display:grid;grid-template-columns:1fr 1fr;gap:26px 72px}

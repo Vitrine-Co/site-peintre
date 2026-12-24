@@ -112,18 +112,16 @@
     </div>
     </div>
     <details class="pli tarifs" open><summary><h3>Mes prix au m², fournitures et protection comprises</h3></summary>
-    <table aria-label="Prix au mètre carré">
-      <tbody>
-        <tr><th scope="row">Mur sain, sous-couche et deux couches</th><td>26 à 31 €</td></tr>
-        <tr><th scope="row">Mur à reprendre : rebouchage, enduit, ponçage</th><td>38 à 46 €</td></tr>
-        <tr><th scope="row">Mur avec papier peint à décoller</th><td>43 à 52 €</td></tr>
-        <tr><th scope="row">Plafond</th><td>28 à 34 €</td></tr>
-        <tr><th scope="row">Porte et son cadre, les deux faces</th><td>140 € pièce</td></tr>
-        <tr><th scope="row">Volet battant, décapé et repeint</th><td>95 € pièce</td></tr>
-        <tr><th scope="row">Charpente et lambris, avec bloqueur de tanins</th><td>44 à 58 €</td></tr>
-        <tr><th scope="row">Façade, selon la hauteur et l’échafaudage</th><td>Après visite</td></tr>
-      </tbody>
-    </table>
+    <dl>
+      <div><dt>Mur sain, sous-couche et deux couches</dt><dd>26 à 31 €</dd></div>
+      <div><dt>Mur à reprendre : rebouchage, enduit, ponçage</dt><dd>38 à 46 €</dd></div>
+      <div><dt>Mur avec papier peint à décoller</dt><dd>43 à 52 €</dd></div>
+      <div><dt>Plafond</dt><dd>28 à 34 €</dd></div>
+      <div><dt>Porte et son cadre, les deux faces</dt><dd>140 € pièce</dd></div>
+      <div><dt>Volet battant, décapé et repeint</dt><dd>95 € pièce</dd></div>
+      <div><dt>Charpente et lambris, avec bloqueur de tanins</dt><dd>44 à 58 €</dd></div>
+      <div><dt>Façade, selon la hauteur et l’échafaudage</dt><dd>Après visite</dd></div>
+    </dl>
     </details>
   </section>
 
@@ -176,7 +174,11 @@
       <h3>Volets et façades</h3>
       <p>Les volets se décapent à l’atelier, je les rapporte peints et je les repose. Les façades se font d’avril à octobre, quand le mur est sec. Près d’un monument classé, la mairie transmet votre couleur à l’architecte des Bâtiments de France : je prépare le dossier avec vous.</p>
     </article>
-    <p class="legende">Photos d’illustration. Sur le site d’un vrai client, cette partie montre ses propres chantiers et ses avis Google.</p>
+    <article class="t-avis">
+      <h3>Mes avis Google</h3>
+      <p>Emplacement d’exemple. Ici s’affichent la note et les trois derniers avis du vrai client, recopiés sans retouche. Cette démonstration n’en invente aucun.</p>
+    </article>
+    <p class="legende">Photos d’illustration : sur le site d’un vrai client, ce sont ses propres chantiers.</p>
   </section>
 
   <!-- La teinte choisie sous trois lumières : même photo, même détourage que le premier écran -->
@@ -186,9 +188,9 @@
       <p>C’est pour ça que je pose des carrés d’essai avant de commander la peinture. Vivez avec une journée entière, puis décidez.</p>
     </div>
     <div class="heures">
-      <figure class="matin"><div class="vue"><i></i></div><figcaption><strong>8 h, lumière du nord</strong> Elle refroidit et paraît plus grise.</figcaption></figure>
-      <figure class="midi"><div class="vue"><i></i></div><figcaption><strong>13 h, plein jour</strong> C’est la teinte du nuancier.</figcaption></figure>
-      <figure class="soir"><div class="vue"><i></i></div><figcaption><strong>21 h, sous la lampe</strong> Elle jaunit et fonce dans les angles.</figcaption></figure>
+      <figure class="matin"><div class="vue"><i></i></div><figcaption><strong>8 h<span>, lumière du nord</span></strong> Elle refroidit et paraît plus grise.</figcaption></figure>
+      <figure class="midi"><div class="vue"><i></i></div><figcaption><strong>13 h<span>, plein jour</span></strong> C’est la teinte du nuancier.</figcaption></figure>
+      <figure class="soir"><div class="vue"><i></i></div><figcaption><strong>21 h<span>, sous la lampe</span></strong> Elle jaunit et fonce dans les angles.</figcaption></figure>
     </div>
   </section>
 
@@ -196,8 +198,13 @@
   <section class="parole" aria-labelledby="t-parole">
     <div class="parole-gauche">
       <h2 id="t-parole">Je travaille seule. Celle qui fait le devis est celle qui tient le rouleau.</h2>
-      <figure class="papier">
-        <figcaption>Un devis type, pour la chambre de 12 m²</figcaption>
+      <figure class="main"><img src="img/main-pinceau.webp" width="560" height="560" loading="lazy" alt="Une main tachée de peinture tient un large pinceau"><figcaption>Photo d’illustration : ici, le portrait du vrai artisan.</figcaption></figure>
+      <p>J’ai passé mon CAP de peintre à Castres, puis neuf ans dans l’équipe d’un patron de Mazamet. Je suis à mon compte depuis 2018, avec un petit atelier à Lameilhé où je décape les volets.</p>
+      <p>Je prends un chantier à la fois.</p>
+    </div>
+    <div class="parole-corps">
+      <details class="papier pli" open>
+        <summary><h3>Un devis type, pour la chambre de 12 m²</h3></summary>
         <table>
           <tbody>
             <tr><th scope="row">Protection du sol, dépose des prises</th><td>110 €</td></tr>
@@ -210,11 +217,7 @@
           <tfoot><tr><th scope="row">Total TTC</th><td>1 210 €</td></tr></tfoot>
         </table>
         <p>À la commande : 363 €. À la fin du chantier : 847 €.</p>
-      </figure>
-    </div>
-    <div class="parole-corps">
-      <p>J’ai passé mon CAP de peintre à Castres, puis neuf ans dans l’équipe d’un patron de Mazamet. Je suis à mon compte depuis 2018, avec un petit atelier à Lameilhé où je décape les volets.</p>
-      <p>Je prends un chantier à la fois. Voici ce que j’écris sur chaque devis :</p>
+      </details>
       <dl>
         <div><dt>Le prix signé est le prix payé</dt><dd>Une surprise derrière le papier peint ? Je m’arrête, je vous montre, et rien n’est fait en plus sans votre accord écrit.</dd></div>
         <div><dt>La marque et la référence</dt><dd>Elles sont écrites en face de chaque teinte. Le pot entamé reste chez vous, pour les retouches.</dd></div>
@@ -262,7 +265,7 @@
         <p class="champ"><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required><span class="erreur" id="e-telephone"></span></p>
       </div>
       <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required><span class="erreur" id="e-commune"></span></p>
-      <p class="champ"><label for="projet">Votre projet</label><span class="aide">Par exemple : six volets en bois, ou une chambre de 12 m² avec du papier peint.</span><textarea id="projet" name="projet" rows="4" required></textarea><span class="erreur" id="e-projet"></span></p>
+      <p class="champ"><label for="projet">Votre projet</label><span class="aide" id="a-projet">Par exemple : six volets en bois, ou une chambre de 12 m² avec du papier peint.</span><textarea id="projet" aria-describedby="a-projet" data-aide="a-projet" name="projet" rows="4" required></textarea><span class="erreur" id="e-projet"></span></p>
       <p class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <button class="bouton" type="submit">Demander ma visite gratuite</button>
       <p class="rgpd">Vos réponses servent uniquement à vous rappeler. <a href="mentions-legales.html">Vos droits et vos données</a></p>
